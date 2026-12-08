@@ -169,5 +169,23 @@
     "class_weight": "balanced",
     "context": 4,
     "features": "word"
-  }
+  },
+  "RETRIEVAL": {
+    "min_reply_words": 3,
+    "tfidf": {
+      "lowercase": true,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 1,
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "smooth_idf": true,
+      "norm": "l2",
+      "stop_words": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    }
+  },
+  "HUMAN_EVAL_SEED": 2026
 }

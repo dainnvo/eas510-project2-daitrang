@@ -1,0 +1,193 @@
+{
+  "split": "validation",
+  "examples": 2722,
+  "pool_size": 12006,
+  "higher_is_better": true,
+  "systems": {
+    "random": {
+      "strategy_match": 0.14364437913299044,
+      "token_f1": 0.10593700026016611,
+      "rouge_l": 0.08578378926347877,
+      "mean_context_similarity": null,
+      "mean_reply_words": 19.193240264511388,
+      "distinct_1": 0.07017073730954751,
+      "distinct_2": 0.4223981260853762,
+      "unique_reply_fraction": 0.8975018368846437
+    },
+    "generic": {
+      "strategy_match": 0.2002204261572373,
+      "token_f1": 0.12356603247964298,
+      "rouge_l": 0.10242641007299308,
+      "mean_context_similarity": 0.23212052139485137,
+      "mean_reply_words": 16.75532696546657,
+      "distinct_1": 0.06299333450271882,
+      "distinct_2": 0.3479923518164436,
+      "unique_reply_fraction": 0.6440117560617193
+    },
+    "guided": {
+      "strategy_match": 0.25789860396767084,
+      "token_f1": 0.1261975806199085,
+      "rouge_l": 0.10418993896414913,
+      "mean_context_similarity": 0.2024407021831378,
+      "mean_reply_words": 18.760837619397503,
+      "distinct_1": 0.06221238764760021,
+      "distinct_2": 0.3470265797910849,
+      "unique_reply_fraction": 0.6443791329904482
+    },
+    "oracle": {
+      "strategy_match": 1.0,
+      "token_f1": 0.142051667302362,
+      "rouge_l": 0.11775709140668354,
+      "mean_context_similarity": 0.19648752586836685,
+      "mean_reply_words": 17.848640705363703,
+      "distinct_1": 0.06693561666392228,
+      "distinct_2": 0.3883825389211112,
+      "unique_reply_fraction": 0.7806759735488611
+    }
+  },
+  "reference_reply_words": 18.540411462160176,
+  "classifier_accuracy_on_split": 0.25789860396767084,
+  "bootstrap": {
+    "strategy_match": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 195,
+      "systems": {
+        "random": {
+          "point": 0.14364437913299044,
+          "ci95_low": 0.13121491569656227,
+          "ci95_high": 0.1569734881890156
+        },
+        "generic": {
+          "point": 0.2002204261572373,
+          "ci95_low": 0.18561020543834292,
+          "ci95_high": 0.2150521293752081
+        },
+        "guided": {
+          "point": 0.25789860396767084,
+          "ci95_low": 0.24096374427599698,
+          "ci95_high": 0.27587513858093127
+        },
+        "oracle": {
+          "point": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.05657604702424687,
+          "ci95_low": -0.07565032055298002,
+          "ci95_high": -0.03714415568977252,
+          "fraction_replicates_le_0": 1.0
+        },
+        "guided - generic": {
+          "point": 0.05767817781043352,
+          "ci95_low": 0.039169144798257775,
+          "ci95_high": 0.07718379936094188,
+          "fraction_replicates_le_0": 0.0
+        },
+        "oracle - generic": {
+          "point": 0.7997795738427627,
+          "ci95_low": 0.7849478706247919,
+          "ci95_high": 0.814389794561657,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    },
+    "token_f1": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 195,
+      "systems": {
+        "random": {
+          "point": 0.10593700026016611,
+          "ci95_low": 0.10235018924623245,
+          "ci95_high": 0.10954980629559369
+        },
+        "generic": {
+          "point": 0.12356603247964298,
+          "ci95_low": 0.11884213200947047,
+          "ci95_high": 0.12857320029728414
+        },
+        "guided": {
+          "point": 0.1261975806199085,
+          "ci95_low": 0.12137504854619907,
+          "ci95_high": 0.13155643511723644
+        },
+        "oracle": {
+          "point": 0.142051667302362,
+          "ci95_low": 0.1366292694357142,
+          "ci95_high": 0.14781018505664384
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.01762903221947687,
+          "ci95_low": -0.02290153756944963,
+          "ci95_high": -0.012787767781744364,
+          "fraction_replicates_le_0": 1.0
+        },
+        "guided - generic": {
+          "point": 0.002631548140265505,
+          "ci95_low": -0.0013750341213269828,
+          "ci95_high": 0.006312799909492057,
+          "fraction_replicates_le_0": 0.113
+        },
+        "oracle - generic": {
+          "point": 0.018485634822719005,
+          "ci95_low": 0.01423359979690651,
+          "ci95_high": 0.022665625089785178,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    },
+    "rouge_l": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 195,
+      "systems": {
+        "random": {
+          "point": 0.08578378926347877,
+          "ci95_low": 0.08316455706384146,
+          "ci95_high": 0.08838151374293948
+        },
+        "generic": {
+          "point": 0.10242641007299308,
+          "ci95_low": 0.09835655166476448,
+          "ci95_high": 0.10663868730359842
+        },
+        "guided": {
+          "point": 0.10418993896414913,
+          "ci95_low": 0.10028881023094259,
+          "ci95_high": 0.10871108899273242
+        },
+        "oracle": {
+          "point": 0.11775709140668354,
+          "ci95_low": 0.11330356303203282,
+          "ci95_high": 0.12238627368863696
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.016642620809514314,
+          "ci95_low": -0.021339096940234004,
+          "ci95_high": -0.012548643831227307,
+          "fraction_replicates_le_0": 1.0
+        },
+        "guided - generic": {
+          "point": 0.001763528891156052,
+          "ci95_low": -0.0015270860389858527,
+          "ci95_high": 0.005110228584043861,
+          "fraction_replicates_le_0": 0.178
+        },
+        "oracle - generic": {
+          "point": 0.015330681333690463,
+          "ci95_low": 0.011640579606111458,
+          "ci95_high": 0.01890106316041965,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    }
+  }
+}

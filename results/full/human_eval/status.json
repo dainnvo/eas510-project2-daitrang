@@ -1,0 +1,5 @@
+{
+  "status": "awaiting blind scores",
+  "rated_scenarios": 17,
+  "expected_scores_file": "data/human_eval/scores_full.csv"
+}

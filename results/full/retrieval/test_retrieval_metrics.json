@@ -1,0 +1,193 @@
+{
+  "split": "test",
+  "examples": 2589,
+  "pool_size": 12006,
+  "higher_is_better": true,
+  "systems": {
+    "random": {
+      "strategy_match": 0.13441483198146004,
+      "token_f1": 0.10414183032313912,
+      "rouge_l": 0.08397889771982213,
+      "mean_context_similarity": null,
+      "mean_reply_words": 19.272305909617614,
+      "distinct_1": 0.07164902998236332,
+      "distinct_2": 0.4278013824592555,
+      "unique_reply_fraction": 0.903051371185786
+    },
+    "generic": {
+      "strategy_match": 0.20509849362688296,
+      "token_f1": 0.12539492372039018,
+      "rouge_l": 0.10439626340056855,
+      "mean_context_similarity": 0.23703578953622279,
+      "mean_reply_words": 16.996910003862496,
+      "distinct_1": 0.06428814907396886,
+      "distinct_2": 0.358291481553023,
+      "unique_reply_fraction": 0.6658941676322905
+    },
+    "guided": {
+      "strategy_match": 0.29045963692545385,
+      "token_f1": 0.12630636428751443,
+      "rouge_l": 0.10353872521023365,
+      "mean_context_similarity": 0.20821969236769025,
+      "mean_reply_words": 18.895712630359213,
+      "distinct_1": 0.0650640829091801,
+      "distinct_2": 0.36363636363636365,
+      "unique_reply_fraction": 0.6713016608729239
+    },
+    "oracle": {
+      "strategy_match": 1.0,
+      "token_f1": 0.1393156417359804,
+      "rouge_l": 0.11565527073859777,
+      "mean_context_similarity": 0.2004121283464489,
+      "mean_reply_words": 17.93858632676709,
+      "distinct_1": 0.06769588527872876,
+      "distinct_2": 0.3955397455192229,
+      "unique_reply_fraction": 0.7891077636152954
+    }
+  },
+  "reference_reply_words": 18.634994206257243,
+  "classifier_accuracy_on_split": 0.29045963692545385,
+  "bootstrap": {
+    "strategy_match": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 195,
+      "systems": {
+        "random": {
+          "point": 0.13441483198146004,
+          "ci95_low": 0.12290190030413493,
+          "ci95_high": 0.14747460042590166
+        },
+        "generic": {
+          "point": 0.20509849362688296,
+          "ci95_low": 0.19074741175060614,
+          "ci95_high": 0.218091930322886
+        },
+        "guided": {
+          "point": 0.29045963692545385,
+          "ci95_low": 0.27448419971400373,
+          "ci95_high": 0.30634395055347374
+        },
+        "oracle": {
+          "point": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.07068366164542292,
+          "ci95_low": -0.08969467044205404,
+          "ci95_high": -0.05128009170806268,
+          "fraction_replicates_le_0": 1.0
+        },
+        "guided - generic": {
+          "point": 0.08536114329857089,
+          "ci95_low": 0.06402982748175116,
+          "ci95_high": 0.10814292972895194,
+          "fraction_replicates_le_0": 0.0
+        },
+        "oracle - generic": {
+          "point": 0.7949015063731171,
+          "ci95_low": 0.7819080696771139,
+          "ci95_high": 0.8092525882493938,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    },
+    "token_f1": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 195,
+      "systems": {
+        "random": {
+          "point": 0.10414183032313912,
+          "ci95_low": 0.09958649492779496,
+          "ci95_high": 0.10825849439465643
+        },
+        "generic": {
+          "point": 0.12539492372039018,
+          "ci95_low": 0.12062249960326252,
+          "ci95_high": 0.13013959988457252
+        },
+        "guided": {
+          "point": 0.12630636428751443,
+          "ci95_low": 0.12209940977133915,
+          "ci95_high": 0.13038751037430388
+        },
+        "oracle": {
+          "point": 0.1393156417359804,
+          "ci95_low": 0.1344078659840838,
+          "ci95_high": 0.14367563429046812
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.021253093397251066,
+          "ci95_low": -0.026347959232492387,
+          "ci95_high": -0.016265537573022185,
+          "fraction_replicates_le_0": 1.0
+        },
+        "guided - generic": {
+          "point": 0.0009114405671242498,
+          "ci95_low": -0.0032149531790685595,
+          "ci95_high": 0.00523569789708342,
+          "fraction_replicates_le_0": 0.328
+        },
+        "oracle - generic": {
+          "point": 0.013920718015590222,
+          "ci95_low": 0.00902390995719365,
+          "ci95_high": 0.018472157577597195,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    },
+    "rouge_l": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 195,
+      "systems": {
+        "random": {
+          "point": 0.08397889771982213,
+          "ci95_low": 0.08072510944159614,
+          "ci95_high": 0.0871307054057105
+        },
+        "generic": {
+          "point": 0.10439626340056855,
+          "ci95_low": 0.10032306262965734,
+          "ci95_high": 0.10858027949242603
+        },
+        "guided": {
+          "point": 0.10353872521023365,
+          "ci95_low": 0.09987254463049594,
+          "ci95_high": 0.10728500672605873
+        },
+        "oracle": {
+          "point": 0.11565527073859777,
+          "ci95_low": 0.11147841737896531,
+          "ci95_high": 0.11974101899808465
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.020417365680746424,
+          "ci95_low": -0.024450122662036198,
+          "ci95_high": -0.01628913618544487,
+          "fraction_replicates_le_0": 1.0
+        },
+        "guided - generic": {
+          "point": -0.0008575381903349055,
+          "ci95_low": -0.004373566589629197,
+          "ci95_high": 0.0026560855857477336,
+          "fraction_replicates_le_0": 0.697
+        },
+        "oracle - generic": {
+          "point": 0.011259007338029217,
+          "ci95_low": 0.007246222169819295,
+          "ci95_high": 0.015439584096156558,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    }
+  }
+}
