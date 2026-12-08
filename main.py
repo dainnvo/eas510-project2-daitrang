@@ -17,7 +17,16 @@ from src.pipeline import run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="use the locally downloaded, pinned ESConv")
+    parser.add_argument("--chat", action="store_true",
+                        help="interactive demo of the strategy-guided responder (no experiments are run)")
     args = parser.parse_args()
+    if args.chat:
+        from src import chat
+        try:
+            chat.run("full" if args.full else "sample")
+        except FileNotFoundError as error:
+            parser.error(str(error))
+        return
     random.seed(config.SEED)
     np.random.seed(config.SEED)
     started = time.perf_counter()
