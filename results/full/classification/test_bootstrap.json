@@ -1,0 +1,81 @@
+{
+  "resamples": 1000,
+  "unit": "conversation",
+  "n_conversations": 195,
+  "models": {
+    "majority": {
+      "macro_f1": {
+        "point": 0.03903194263363755,
+        "ci95_low": 0.03574720698055247,
+        "ci95_high": 0.042373126407294966
+      },
+      "accuracy": {
+        "point": 0.1850135187331016,
+        "ci95_low": 0.16684593424075625,
+        "ci95_high": 0.2040830538343471
+      }
+    },
+    "interim": {
+      "macro_f1": {
+        "point": 0.19495369597535045,
+        "ci95_low": 0.18170458678589946,
+        "ci95_high": 0.2075026467929887
+      },
+      "accuracy": {
+        "point": 0.3062958671301661,
+        "ci95_low": 0.28968059955116776,
+        "ci95_high": 0.32329427282370543
+      }
+    },
+    "final": {
+      "macro_f1": {
+        "point": 0.26195205655806686,
+        "ci95_low": 0.24411347944286174,
+        "ci95_high": 0.27725657337569776
+      },
+      "accuracy": {
+        "point": 0.29045963692545385,
+        "ci95_low": 0.27448419971400373,
+        "ci95_high": 0.30634395055347374
+      }
+    }
+  },
+  "paired_differences": {
+    "interim - majority (macro_f1)": {
+      "point": 0.1559217533417129,
+      "ci95_low": 0.14242538335603622,
+      "ci95_high": 0.16834778895135435,
+      "fraction_replicates_le_0": 0.0
+    },
+    "interim - majority (accuracy)": {
+      "point": 0.1212823483970645,
+      "ci95_low": 0.09751947767476217,
+      "ci95_high": 0.14563505591288906,
+      "fraction_replicates_le_0": 0.0
+    },
+    "final - majority (macro_f1)": {
+      "point": 0.22292011392442931,
+      "ci95_low": 0.2043601659537047,
+      "ci95_high": 0.2395244056415392,
+      "fraction_replicates_le_0": 0.0
+    },
+    "final - majority (accuracy)": {
+      "point": 0.10544611819235225,
+      "ci95_low": 0.08009201967492702,
+      "ci95_high": 0.13198691668794602,
+      "fraction_replicates_le_0": 0.0
+    },
+    "final - interim (macro_f1)": {
+      "point": 0.06699836058271641,
+      "ci95_low": 0.04861359143807914,
+      "ci95_high": 0.08334112523509295,
+      "fraction_replicates_le_0": 0.0
+    },
+    "final - interim (accuracy)": {
+      "point": -0.015836230204712254,
+      "ci95_low": -0.03310646979186673,
+      "ci95_high": 0.0018500375484205133,
+      "fraction_replicates_le_0": 0.964
+    }
+  }
+}

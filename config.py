@@ -66,6 +66,6 @@ BOOTSTRAP_RESAMPLES = 1000
 
 # Flipped to True only after the final model was locked in a separate commit.
 # Locked from the full-data sweep + validation decision (results/full/classification/).
-EVALUATE_TEST = False
+EVALUATE_TEST = True
 FINAL_MODEL = {"family": "logistic", "strength": 0.1, "class_weight": "balanced",
                "context": 4, "features": "word"}

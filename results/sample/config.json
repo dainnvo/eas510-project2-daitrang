@@ -162,7 +162,7 @@
     1.0
   ],
   "BOOTSTRAP_RESAMPLES": 1000,
-  "EVALUATE_TEST": false,
+  "EVALUATE_TEST": true,
   "FINAL_MODEL": {
     "family": "logistic",
     "strength": 0.1,

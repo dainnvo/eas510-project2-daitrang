@@ -1,0 +1,171 @@
+example_id,conversation_id,target_index,position_bin,true_label,majority,interim,final
+esconv-0130:2,esconv-0130,2,turn_0_2,Question,Others,Question,Question
+esconv-0130:4,esconv-0130,4,turn_3_5,Restatement or Paraphrasing,Others,Question,Question
+esconv-0130:6,esconv-0130,6,turn_6_9,Question,Others,Question,Affirmation and Reassurance
+esconv-0130:8,esconv-0130,8,turn_6_9,Question,Others,Others,Others
+esconv-0130:10,esconv-0130,10,turn_10_14,Self-disclosure,Others,Others,Providing Suggestions
+esconv-0130:12,esconv-0130,12,turn_10_14,Affirmation and Reassurance,Others,Others,Self-disclosure
+esconv-0130:14,esconv-0130,14,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Others
+esconv-0130:16,esconv-0130,16,turn_15_19,Question,Others,Providing Suggestions,Others
+esconv-0130:18,esconv-0130,18,turn_15_19,Others,Others,Others,Affirmation and Reassurance
+esconv-0130:20,esconv-0130,20,turn_20_29,Others,Others,Others,Others
+esconv-0130:22,esconv-0130,22,turn_20_29,Information,Others,Others,Question
+esconv-0130:24,esconv-0130,24,turn_20_29,Providing Suggestions,Others,Others,Others
+esconv-0130:25,esconv-0130,25,turn_20_29,Information,Others,Others,Others
+esconv-0169:2,esconv-0169,2,turn_0_2,Question,Others,Question,Question
+esconv-0169:4,esconv-0169,4,turn_3_5,Restatement or Paraphrasing,Others,Question,Affirmation and Reassurance
+esconv-0169:7,esconv-0169,7,turn_6_9,Restatement or Paraphrasing,Others,Providing Suggestions,Restatement or Paraphrasing
+esconv-0169:8,esconv-0169,8,turn_6_9,Others,Others,Providing Suggestions,Providing Suggestions
+esconv-0169:10,esconv-0169,10,turn_10_14,Restatement or Paraphrasing,Others,Providing Suggestions,Providing Suggestions
+esconv-0169:13,esconv-0169,13,turn_10_14,Question,Others,Providing Suggestions,Providing Suggestions
+esconv-0169:14,esconv-0169,14,turn_10_14,Restatement or Paraphrasing,Others,Providing Suggestions,Others
+esconv-0169:16,esconv-0169,16,turn_15_19,Others,Others,Providing Suggestions,Information
+esconv-0169:18,esconv-0169,18,turn_15_19,Restatement or Paraphrasing,Others,Others,Others
+esconv-0169:20,esconv-0169,20,turn_20_29,Others,Others,Others,Others
+esconv-0234:3,esconv-0234,3,turn_3_5,Question,Others,Question,Reflection of feelings
+esconv-0234:7,esconv-0234,7,turn_6_9,Affirmation and Reassurance,Others,Others,Affirmation and Reassurance
+esconv-0234:8,esconv-0234,8,turn_6_9,Providing Suggestions,Others,Providing Suggestions,Question
+esconv-0234:10,esconv-0234,10,turn_10_14,Question,Others,Providing Suggestions,Providing Suggestions
+esconv-0234:12,esconv-0234,12,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Reflection of feelings
+esconv-0234:13,esconv-0234,13,turn_10_14,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0234:14,esconv-0234,14,turn_10_14,Others,Others,Providing Suggestions,Others
+esconv-0234:16,esconv-0234,16,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0234:18,esconv-0234,18,turn_15_19,Question,Others,Others,Providing Suggestions
+esconv-0234:20,esconv-0234,20,turn_20_29,Providing Suggestions,Others,Providing Suggestions,Others
+esconv-0238:2,esconv-0238,2,turn_0_2,Question,Others,Question,Question
+esconv-0238:4,esconv-0238,4,turn_3_5,Restatement or Paraphrasing,Others,Affirmation and Reassurance,Restatement or Paraphrasing
+esconv-0238:6,esconv-0238,6,turn_6_9,Reflection of feelings,Others,Affirmation and Reassurance,Affirmation and Reassurance
+esconv-0238:7,esconv-0238,7,turn_6_9,Question,Others,Providing Suggestions,Affirmation and Reassurance
+esconv-0238:9,esconv-0238,9,turn_6_9,Self-disclosure,Others,Affirmation and Reassurance,Affirmation and Reassurance
+esconv-0238:11,esconv-0238,11,turn_10_14,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0238:12,esconv-0238,12,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-0238:14,esconv-0238,14,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-0238:16,esconv-0238,16,turn_15_19,Affirmation and Reassurance,Others,Providing Suggestions,Affirmation and Reassurance
+esconv-0238:18,esconv-0238,18,turn_15_19,Others,Others,Others,Others
+esconv-0238:21,esconv-0238,21,turn_20_29,Others,Others,Others,Others
+esconv-0238:22,esconv-0238,22,turn_20_29,Others,Others,Others,Others
+esconv-0238:25,esconv-0238,25,turn_20_29,Others,Others,Others,Others
+esconv-0274:1,esconv-0274,1,turn_0_2,Question,Others,Question,Question
+esconv-0274:5,esconv-0274,5,turn_3_5,Others,Others,Question,Restatement or Paraphrasing
+esconv-0274:8,esconv-0274,8,turn_6_9,Affirmation and Reassurance,Others,Providing Suggestions,Question
+esconv-0274:11,esconv-0274,11,turn_10_14,Question,Others,Providing Suggestions,Providing Suggestions
+esconv-0274:13,esconv-0274,13,turn_10_14,Reflection of feelings,Others,Providing Suggestions,Providing Suggestions
+esconv-0274:15,esconv-0274,15,turn_15_19,Others,Others,Others,Others
+esconv-0274:17,esconv-0274,17,turn_15_19,Others,Others,Others,Providing Suggestions
+esconv-0416:1,esconv-0416,1,turn_0_2,Others,Others,Question,Question
+esconv-0416:4,esconv-0416,4,turn_3_5,Question,Others,Question,Question
+esconv-0416:6,esconv-0416,6,turn_6_9,Reflection of feelings,Others,Question,Providing Suggestions
+esconv-0416:7,esconv-0416,7,turn_6_9,Question,Others,Question,Question
+esconv-0416:11,esconv-0416,11,turn_10_14,Restatement or Paraphrasing,Others,Others,Providing Suggestions
+esconv-0416:12,esconv-0416,12,turn_10_14,Self-disclosure,Others,Others,Providing Suggestions
+esconv-0416:15,esconv-0416,15,turn_15_19,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-0416:17,esconv-0416,17,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Others
+esconv-0416:20,esconv-0416,20,turn_20_29,Information,Others,Others,Others
+esconv-0416:21,esconv-0416,21,turn_20_29,Affirmation and Reassurance,Others,Others,Question
+esconv-0416:22,esconv-0416,22,turn_20_29,Others,Others,Others,Others
+esconv-0416:23,esconv-0416,23,turn_20_29,Question,Others,Providing Suggestions,Others
+esconv-0416:26,esconv-0416,26,turn_20_29,Information,Others,Others,Others
+esconv-0416:27,esconv-0416,27,turn_20_29,Others,Others,Others,Others
+esconv-0416:28,esconv-0416,28,turn_20_29,Others,Others,Others,Others
+esconv-0513:1,esconv-0513,1,turn_0_2,Others,Others,Question,Question
+esconv-0513:2,esconv-0513,2,turn_0_2,Question,Others,Question,Question
+esconv-0513:5,esconv-0513,5,turn_3_5,Self-disclosure,Others,Question,Restatement or Paraphrasing
+esconv-0513:8,esconv-0513,8,turn_6_9,Affirmation and Reassurance,Others,Question,Others
+esconv-0513:9,esconv-0513,9,turn_6_9,Others,Others,Affirmation and Reassurance,Affirmation and Reassurance
+esconv-0513:12,esconv-0513,12,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-0513:13,esconv-0513,13,turn_10_14,Self-disclosure,Others,Providing Suggestions,Providing Suggestions
+esconv-0513:15,esconv-0513,15,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0513:18,esconv-0513,18,turn_15_19,Affirmation and Reassurance,Others,Others,Others
+esconv-0576:2,esconv-0576,2,turn_0_2,Restatement or Paraphrasing,Others,Question,Question
+esconv-0576:4,esconv-0576,4,turn_3_5,Restatement or Paraphrasing,Others,Question,Affirmation and Reassurance
+esconv-0576:9,esconv-0576,9,turn_6_9,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-0576:10,esconv-0576,10,turn_10_14,Others,Others,Providing Suggestions,Providing Suggestions
+esconv-0576:15,esconv-0576,15,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0576:16,esconv-0576,16,turn_15_19,Information,Others,Providing Suggestions,Providing Suggestions
+esconv-0576:20,esconv-0576,20,turn_20_29,Others,Others,Others,Others
+esconv-0576:21,esconv-0576,21,turn_20_29,Others,Others,Others,Others
+esconv-0576:25,esconv-0576,25,turn_20_29,Others,Others,Others,Others
+esconv-0626:1,esconv-0626,1,turn_0_2,Others,Others,Question,Question
+esconv-0626:3,esconv-0626,3,turn_3_5,Restatement or Paraphrasing,Others,Question,Restatement or Paraphrasing
+esconv-0626:5,esconv-0626,5,turn_3_5,Question,Others,Question,Question
+esconv-0626:7,esconv-0626,7,turn_6_9,Restatement or Paraphrasing,Others,Question,Restatement or Paraphrasing
+esconv-0626:9,esconv-0626,9,turn_6_9,Information,Others,Others,Others
+esconv-0626:11,esconv-0626,11,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-0626:13,esconv-0626,13,turn_10_14,Self-disclosure,Others,Providing Suggestions,Providing Suggestions
+esconv-0626:15,esconv-0626,15,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0626:17,esconv-0626,17,turn_15_19,Affirmation and Reassurance,Others,Providing Suggestions,Information
+esconv-0626:19,esconv-0626,19,turn_15_19,Providing Suggestions,Others,Others,Others
+esconv-0626:21,esconv-0626,21,turn_20_29,Others,Others,Others,Others
+esconv-0634:1,esconv-0634,1,turn_0_2,Others,Others,Question,Question
+esconv-0634:3,esconv-0634,3,turn_3_5,Self-disclosure,Others,Question,Reflection of feelings
+esconv-0634:5,esconv-0634,5,turn_3_5,Question,Others,Question,Question
+esconv-0634:7,esconv-0634,7,turn_6_9,Providing Suggestions,Others,Question,Providing Suggestions
+esconv-0634:9,esconv-0634,9,turn_6_9,Affirmation and Reassurance,Others,Providing Suggestions,Restatement or Paraphrasing
+esconv-0634:11,esconv-0634,11,turn_10_14,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0634:13,esconv-0634,13,turn_10_14,Reflection of feelings,Others,Others,Self-disclosure
+esconv-0634:15,esconv-0634,15,turn_15_19,Restatement or Paraphrasing,Others,Others,Providing Suggestions
+esconv-0634:16,esconv-0634,16,turn_15_19,Affirmation and Reassurance,Others,Others,Question
+esconv-0634:18,esconv-0634,18,turn_15_19,Affirmation and Reassurance,Others,Others,Others
+esconv-0634:20,esconv-0634,20,turn_20_29,Question,Others,Others,Others
+esconv-0634:22,esconv-0634,22,turn_20_29,Others,Others,Others,Others
+esconv-0918:2,esconv-0918,2,turn_0_2,Question,Others,Question,Question
+esconv-0918:5,esconv-0918,5,turn_3_5,Restatement or Paraphrasing,Others,Question,Others
+esconv-0918:7,esconv-0918,7,turn_6_9,Providing Suggestions,Others,Question,Restatement or Paraphrasing
+esconv-0918:10,esconv-0918,10,turn_10_14,Reflection of feelings,Others,Providing Suggestions,Self-disclosure
+esconv-0918:12,esconv-0918,12,turn_10_14,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-0918:14,esconv-0918,14,turn_10_14,Question,Others,Providing Suggestions,Providing Suggestions
+esconv-0918:17,esconv-0918,17,turn_15_19,Self-disclosure,Others,Providing Suggestions,Information
+esconv-0918:18,esconv-0918,18,turn_15_19,Self-disclosure,Others,Providing Suggestions,Affirmation and Reassurance
+esconv-0918:21,esconv-0918,21,turn_20_29,Providing Suggestions,Others,Providing Suggestions,Affirmation and Reassurance
+esconv-0918:23,esconv-0918,23,turn_20_29,Question,Others,Providing Suggestions,Reflection of feelings
+esconv-0918:25,esconv-0918,25,turn_20_29,Providing Suggestions,Others,Providing Suggestions,Others
+esconv-0918:27,esconv-0918,27,turn_20_29,Affirmation and Reassurance,Others,Others,Self-disclosure
+esconv-0918:29,esconv-0918,29,turn_20_29,Information,Others,Others,Others
+esconv-0918:31,esconv-0918,31,turn_30_plus,Information,Others,Others,Others
+esconv-0918:33,esconv-0918,33,turn_30_plus,Self-disclosure,Others,Others,Others
+esconv-0918:35,esconv-0918,35,turn_30_plus,Affirmation and Reassurance,Others,Others,Others
+esconv-0930:2,esconv-0930,2,turn_0_2,Question,Others,Question,Question
+esconv-0930:4,esconv-0930,4,turn_3_5,Others,Others,Question,Reflection of feelings
+esconv-0930:6,esconv-0930,6,turn_6_9,Self-disclosure,Others,Question,Restatement or Paraphrasing
+esconv-0930:8,esconv-0930,8,turn_6_9,Providing Suggestions,Others,Providing Suggestions,Affirmation and Reassurance
+esconv-0930:10,esconv-0930,10,turn_10_14,Affirmation and Reassurance,Others,Providing Suggestions,Question
+esconv-0930:12,esconv-0930,12,turn_10_14,Providing Suggestions,Others,Providing Suggestions,Question
+esconv-0930:14,esconv-0930,14,turn_10_14,Question,Others,Providing Suggestions,Providing Suggestions
+esconv-0930:16,esconv-0930,16,turn_15_19,Question,Others,Providing Suggestions,Providing Suggestions
+esconv-0930:18,esconv-0930,18,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Self-disclosure
+esconv-0930:20,esconv-0930,20,turn_20_29,Affirmation and Reassurance,Others,Question,Others
+esconv-0930:22,esconv-0930,22,turn_20_29,Others,Others,Others,Others
+esconv-0930:24,esconv-0930,24,turn_20_29,Others,Others,Others,Others
+esconv-0930:26,esconv-0930,26,turn_20_29,Question,Others,Others,Others
+esconv-1047:1,esconv-1047,1,turn_0_2,Question,Others,Question,Question
+esconv-1047:3,esconv-1047,3,turn_3_5,Question,Others,Question,Affirmation and Reassurance
+esconv-1047:5,esconv-1047,5,turn_3_5,Restatement or Paraphrasing,Others,Question,Question
+esconv-1047:7,esconv-1047,7,turn_6_9,Affirmation and Reassurance,Others,Question,Providing Suggestions
+esconv-1047:9,esconv-1047,9,turn_6_9,Reflection of feelings,Others,Affirmation and Reassurance,Restatement or Paraphrasing
+esconv-1047:11,esconv-1047,11,turn_10_14,Restatement or Paraphrasing,Others,Others,Providing Suggestions
+esconv-1047:12,esconv-1047,12,turn_10_14,Others,Others,Others,Providing Suggestions
+esconv-1047:14,esconv-1047,14,turn_10_14,Restatement or Paraphrasing,Others,Others,Restatement or Paraphrasing
+esconv-1047:16,esconv-1047,16,turn_15_19,Affirmation and Reassurance,Others,Others,Others
+esconv-1047:18,esconv-1047,18,turn_15_19,Reflection of feelings,Others,Others,Others
+esconv-1047:20,esconv-1047,20,turn_20_29,Others,Others,Others,Others
+esconv-1047:22,esconv-1047,22,turn_20_29,Restatement or Paraphrasing,Others,Others,Reflection of feelings
+esconv-1072:1,esconv-1072,1,turn_0_2,Question,Others,Affirmation and Reassurance,Affirmation and Reassurance
+esconv-1072:4,esconv-1072,4,turn_3_5,Information,Others,Affirmation and Reassurance,Restatement or Paraphrasing
+esconv-1072:6,esconv-1072,6,turn_6_9,Self-disclosure,Others,Affirmation and Reassurance,Others
+esconv-1072:8,esconv-1072,8,turn_6_9,Information,Others,Providing Suggestions,Question
+esconv-1072:10,esconv-1072,10,turn_10_14,Providing Suggestions,Others,Providing Suggestions,Self-disclosure
+esconv-1072:12,esconv-1072,12,turn_10_14,Others,Others,Providing Suggestions,Affirmation and Reassurance
+esconv-1072:14,esconv-1072,14,turn_10_14,Question,Others,Providing Suggestions,Information
+esconv-1072:16,esconv-1072,16,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Information
+esconv-1072:18,esconv-1072,18,turn_15_19,Providing Suggestions,Others,Providing Suggestions,Providing Suggestions
+esconv-1072:20,esconv-1072,20,turn_20_29,Affirmation and Reassurance,Others,Providing Suggestions,Providing Suggestions
+esconv-1133:4,esconv-1133,4,turn_3_5,Others,Others,Question,Question
+esconv-1133:5,esconv-1133,5,turn_3_5,Question,Others,Question,Question
+esconv-1133:8,esconv-1133,8,turn_6_9,Affirmation and Reassurance,Others,Question,Affirmation and Reassurance
+esconv-1133:9,esconv-1133,9,turn_6_9,Question,Others,Question,Question
+esconv-1133:12,esconv-1133,12,turn_10_14,Question,Others,Affirmation and Reassurance,Self-disclosure
+esconv-1133:13,esconv-1133,13,turn_10_14,Self-disclosure,Others,Affirmation and Reassurance,Question
+esconv-1133:16,esconv-1133,16,turn_15_19,Restatement or Paraphrasing,Others,Affirmation and Reassurance,Question
+esconv-1133:18,esconv-1133,18,turn_15_19,Question,Others,Providing Suggestions,Others
+esconv-1133:20,esconv-1133,20,turn_20_29,Information,Others,Providing Suggestions,Restatement or Paraphrasing
+esconv-1133:23,esconv-1133,23,turn_20_29,Reflection of feelings,Others,Providing Suggestions,Affirmation and Reassurance

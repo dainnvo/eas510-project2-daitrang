@@ -20,8 +20,10 @@
   "majority_label_fitted_on_train": "Others",
   "optimizer_converged": {
     "interim": true,
-    "selected": true
+    "selected": true,
+    "test_interim": true,
+    "test_final": true
   },
-  "test_status": "not evaluated (config.EVALUATE_TEST is False)",
-  "elapsed_seconds": 10.160394209000515
+  "test_status": "evaluated once with the locked final model",
+  "elapsed_seconds": 10.596071582986042
 }
