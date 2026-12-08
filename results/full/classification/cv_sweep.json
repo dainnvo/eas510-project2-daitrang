@@ -1,0 +1,627 @@
+{
+  "protocol": {
+    "folds": 5,
+    "grouping": "conversation_id",
+    "metric": "macro_f1",
+    "rule": "staged; simplest-first; first candidate within one SE of the best mean",
+    "fold_seed": 510,
+    "start": {
+      "family": "logistic",
+      "strength": 1.0,
+      "class_weight": null,
+      "context": 6,
+      "features": "word"
+    }
+  },
+  "stages": [
+    {
+      "stage": "A1_class_weight",
+      "parameter": "class_weight",
+      "incumbent": {
+        "family": "logistic",
+        "strength": 1.0,
+        "class_weight": null,
+        "context": 6,
+        "features": "word"
+      },
+      "candidates": [
+        {
+          "value": null,
+          "spec": {
+            "family": "logistic",
+            "strength": 1.0,
+            "class_weight": null,
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=1, class_weight=None), context=6, features=word",
+          "fold_macro_f1": [
+            0.18155104223664947,
+            0.18500033664507043,
+            0.1998322843886579,
+            0.17738681502141251,
+            0.18362769522334874
+          ],
+          "mean_macro_f1": 0.1854796347030278,
+          "sd_macro_f1": 0.008523284704695691,
+          "se_macro_f1": 0.003811728798256757,
+          "mean_accuracy": 0.2999585376516369,
+          "converged_all_folds": true,
+          "seconds": 9.7315156669938
+        },
+        {
+          "value": "balanced",
+          "spec": {
+            "family": "logistic",
+            "strength": 1.0,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=1, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.23134521964078575,
+            0.23480879147790193,
+            0.24204573123372664,
+            0.2423148222004906,
+            0.22715113872145432
+          ],
+          "mean_macro_f1": 0.23553314065487188,
+          "sd_macro_f1": 0.00664692337093242,
+          "se_macro_f1": 0.0029725944997273882,
+          "mean_accuracy": 0.2659204969687041,
+          "converged_all_folds": true,
+          "seconds": 9.017800292000175
+        }
+      ],
+      "best_mean": 0.23553314065487188,
+      "best_value": "balanced",
+      "one_se_threshold": 0.2325605461551445,
+      "chosen_value": "balanced",
+      "chosen_spec": {
+        "family": "logistic",
+        "strength": 1.0,
+        "class_weight": "balanced",
+        "context": 6,
+        "features": "word"
+      }
+    },
+    {
+      "stage": "A2_model_family",
+      "parameter": "family",
+      "incumbent": {
+        "family": "logistic",
+        "strength": 1.0,
+        "class_weight": "balanced",
+        "context": 6,
+        "features": "word"
+      },
+      "candidates": [
+        {
+          "value": "complement_nb",
+          "spec": {
+            "family": "complement_nb",
+            "strength": 1.0,
+            "class_weight": null,
+            "context": 6,
+            "features": "word"
+          },
+          "description": "complement_nb (alpha=1), context=6, features=word",
+          "fold_macro_f1": [
+            0.17782606365351783,
+            0.18537682819067602,
+            0.19041453638326133,
+            0.17109644723169914,
+            0.17956082749440097
+          ],
+          "mean_macro_f1": 0.18085494059071106,
+          "sd_macro_f1": 0.007380893510074572,
+          "se_macro_f1": 0.0033008359246427545,
+          "mean_accuracy": 0.3006959123120819,
+          "converged_all_folds": true,
+          "seconds": 3.4934505830169655
+        },
+        {
+          "value": "logistic",
+          "spec": {
+            "family": "logistic",
+            "strength": 1.0,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=1, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.23134521964078575,
+            0.23480879147790193,
+            0.24204573123372664,
+            0.2423148222004906,
+            0.22715113872145432
+          ],
+          "mean_macro_f1": 0.23553314065487188,
+          "sd_macro_f1": 0.00664692337093242,
+          "se_macro_f1": 0.0029725944997273882,
+          "mean_accuracy": 0.2659204969687041,
+          "converged_all_folds": true,
+          "seconds": 9.017800292000175
+        },
+        {
+          "value": "linear_svm",
+          "spec": {
+            "family": "linear_svm",
+            "strength": 1.0,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "linear_svm (C=1, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.2081832092571625,
+            0.22759609390705096,
+            0.2171728620955422,
+            0.20713554458726513,
+            0.20229335185426145
+          ],
+          "mean_macro_f1": 0.21247621234025643,
+          "sd_macro_f1": 0.010016393970814198,
+          "se_macro_f1": 0.004479467561631918,
+          "mean_accuracy": 0.24711876661584936,
+          "converged_all_folds": true,
+          "seconds": 6.498069417022634
+        }
+      ],
+      "best_mean": 0.23553314065487188,
+      "best_value": "logistic",
+      "one_se_threshold": 0.2325605461551445,
+      "chosen_value": "logistic",
+      "chosen_spec": {
+        "family": "logistic",
+        "strength": 1.0,
+        "class_weight": "balanced",
+        "context": 6,
+        "features": "word"
+      }
+    },
+    {
+      "stage": "A3_regularization",
+      "parameter": "strength",
+      "incumbent": {
+        "family": "logistic",
+        "strength": 1.0,
+        "class_weight": "balanced",
+        "context": 6,
+        "features": "word"
+      },
+      "candidates": [
+        {
+          "value": 0.1,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.23929422761329155,
+            0.23517771140435592,
+            0.2372869162379988,
+            0.225687559995902,
+            0.22100198621232278
+          ],
+          "mean_macro_f1": 0.2316896802927742,
+          "sd_macro_f1": 0.007930586422631454,
+          "se_macro_f1": 0.0035466660684881613,
+          "mean_accuracy": 0.2709161721449573,
+          "converged_all_folds": true,
+          "seconds": 4.596576582989655
+        },
+        {
+          "value": 0.3,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.3,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=0.3, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.24762921542260197,
+            0.2381661032008155,
+            0.23903996496146843,
+            0.23478021623300405,
+            0.2195785346462485
+          ],
+          "mean_macro_f1": 0.2358388068928277,
+          "sd_macro_f1": 0.010249323417944609,
+          "se_macro_f1": 0.004583636777180927,
+          "mean_accuracy": 0.2679302929193887,
+          "converged_all_folds": true,
+          "seconds": 6.209350041986909
+        },
+        {
+          "value": 1.0,
+          "spec": {
+            "family": "logistic",
+            "strength": 1.0,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=1, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.23134521964078575,
+            0.23480879147790193,
+            0.24204573123372664,
+            0.2423148222004906,
+            0.22715113872145432
+          ],
+          "mean_macro_f1": 0.23553314065487188,
+          "sd_macro_f1": 0.00664692337093242,
+          "se_macro_f1": 0.0029725944997273882,
+          "mean_accuracy": 0.2659204969687041,
+          "converged_all_folds": true,
+          "seconds": 9.017800292000175
+        },
+        {
+          "value": 3.0,
+          "spec": {
+            "family": "logistic",
+            "strength": 3.0,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=3, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.2207934848353033,
+            0.2244795115714398,
+            0.23988272586695003,
+            0.233537224251983,
+            0.21754896520724826
+          ],
+          "mean_macro_f1": 0.22724838234658487,
+          "sd_macro_f1": 0.009254555753723985,
+          "se_macro_f1": 0.0041387631533777265,
+          "mean_accuracy": 0.2592195604085572,
+          "converged_all_folds": true,
+          "seconds": 11.905568083020626
+        },
+        {
+          "value": 10.0,
+          "spec": {
+            "family": "logistic",
+            "strength": 10.0,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=10, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.20374424261046403,
+            0.22206130092620924,
+            0.22459379103014288,
+            0.21356694819226113,
+            0.21055075296795503
+          ],
+          "mean_macro_f1": 0.21490340714540648,
+          "sd_macro_f1": 0.008520528992537066,
+          "se_macro_f1": 0.003810496406314135,
+          "mean_accuracy": 0.24985405713782666,
+          "converged_all_folds": true,
+          "seconds": 17.493317291984567
+        }
+      ],
+      "best_mean": 0.2358388068928277,
+      "best_value": 0.3,
+      "one_se_threshold": 0.23125517011564678,
+      "chosen_value": 0.1,
+      "chosen_spec": {
+        "family": "logistic",
+        "strength": 0.1,
+        "class_weight": "balanced",
+        "context": 6,
+        "features": "word"
+      }
+    },
+    {
+      "stage": "A4_context_messages",
+      "parameter": "context",
+      "incumbent": {
+        "family": "logistic",
+        "strength": 0.1,
+        "class_weight": "balanced",
+        "context": 6,
+        "features": "word"
+      },
+      "candidates": [
+        {
+          "value": 1,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 1,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=1, features=word",
+          "fold_macro_f1": [
+            0.21162630504109148,
+            0.20113998523923377,
+            0.21396494931323584,
+            0.2177700243212763,
+            0.21032394412911432
+          ],
+          "mean_macro_f1": 0.21096504160879034,
+          "sd_macro_f1": 0.006178333997177839,
+          "se_macro_f1": 0.002763034961077528,
+          "mean_accuracy": 0.23588647213111438,
+          "converged_all_folds": true,
+          "seconds": 1.4163899999985006
+        },
+        {
+          "value": 2,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 2,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=2, features=word",
+          "fold_macro_f1": [
+            0.23884274284347926,
+            0.236674329071678,
+            0.2340398166544405,
+            0.22822676015448506,
+            0.2229004789856152
+          ],
+          "mean_macro_f1": 0.2321368255419396,
+          "sd_macro_f1": 0.00651495106187357,
+          "se_macro_f1": 0.002913574688886748,
+          "mean_accuracy": 0.26018098947567364,
+          "converged_all_folds": true,
+          "seconds": 2.264608708996093
+        },
+        {
+          "value": 4,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 4,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=4, features=word",
+          "fold_macro_f1": [
+            0.23425396460018613,
+            0.24295746910763294,
+            0.24116326787263082,
+            0.23885059664664998,
+            0.2293084809631455
+          ],
+          "mean_macro_f1": 0.23730675583804905,
+          "sd_macro_f1": 0.005533503078672524,
+          "se_macro_f1": 0.0024746578075232257,
+          "mean_accuracy": 0.27019507431588624,
+          "converged_all_folds": true,
+          "seconds": 3.5770935420005117
+        },
+        {
+          "value": 6,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 6,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=6, features=word",
+          "fold_macro_f1": [
+            0.23929422761329155,
+            0.23517771140435592,
+            0.2372869162379988,
+            0.225687559995902,
+            0.22100198621232278
+          ],
+          "mean_macro_f1": 0.2316896802927742,
+          "sd_macro_f1": 0.007930586422631454,
+          "se_macro_f1": 0.0035466660684881613,
+          "mean_accuracy": 0.2709161721449573,
+          "converged_all_folds": true,
+          "seconds": 4.596576582989655
+        },
+        {
+          "value": 8,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 8,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=8, features=word",
+          "fold_macro_f1": [
+            0.23194159701673903,
+            0.22883854369629408,
+            0.23234778684277752,
+            0.21931138410825227,
+            0.21458914037740123
+          ],
+          "mean_macro_f1": 0.22540569040829284,
+          "sd_macro_f1": 0.008013014158954977,
+          "se_macro_f1": 0.003583528872818326,
+          "mean_accuracy": 0.26949322464161884,
+          "converged_all_folds": true,
+          "seconds": 5.806838583986973
+        },
+        {
+          "value": 12,
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 12,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=12, features=word",
+          "fold_macro_f1": [
+            0.227913040028139,
+            0.22463847277765925,
+            0.22827647823712718,
+            0.22197989275125385,
+            0.22059301055995278
+          ],
+          "mean_macro_f1": 0.22468017887082642,
+          "sd_macro_f1": 0.0034417651620094933,
+          "se_macro_f1": 0.0015392041729687606,
+          "mean_accuracy": 0.27082663835425863,
+          "converged_all_folds": true,
+          "seconds": 6.850178374996176
+        }
+      ],
+      "best_mean": 0.23730675583804905,
+      "best_value": 4,
+      "one_se_threshold": 0.23483209803052582,
+      "chosen_value": 4,
+      "chosen_spec": {
+        "family": "logistic",
+        "strength": 0.1,
+        "class_weight": "balanced",
+        "context": 4,
+        "features": "word"
+      }
+    },
+    {
+      "stage": "A5_features",
+      "parameter": "features",
+      "incumbent": {
+        "family": "logistic",
+        "strength": 0.1,
+        "class_weight": "balanced",
+        "context": 4,
+        "features": "word"
+      },
+      "candidates": [
+        {
+          "value": "word",
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 4,
+            "features": "word"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=4, features=word",
+          "fold_macro_f1": [
+            0.23425396460018613,
+            0.24295746910763294,
+            0.24116326787263082,
+            0.23885059664664998,
+            0.2293084809631455
+          ],
+          "mean_macro_f1": 0.23730675583804905,
+          "sd_macro_f1": 0.005533503078672524,
+          "se_macro_f1": 0.0024746578075232257,
+          "mean_accuracy": 0.27019507431588624,
+          "converged_all_folds": true,
+          "seconds": 3.5770935420005117
+        },
+        {
+          "value": "word+position",
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 4,
+            "features": "word+position"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=4, features=word+position",
+          "fold_macro_f1": [
+            0.21005782711370158,
+            0.2037562658262013,
+            0.20666797593831943,
+            0.19975165741515277,
+            0.20098977563803713
+          ],
+          "mean_macro_f1": 0.20424470038628245,
+          "sd_macro_f1": 0.004203725886840567,
+          "se_macro_f1": 0.0018799633683502194,
+          "mean_accuracy": 0.2695654628406419,
+          "converged_all_folds": true,
+          "seconds": 4.3141660830006
+        },
+        {
+          "value": "word+char",
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 4,
+            "features": "word+char"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=4, features=word+char",
+          "fold_macro_f1": [
+            0.23206596543910266,
+            0.23690480527299654,
+            0.23776043090454102,
+            0.24143599973786062,
+            0.22660528291669213
+          ],
+          "mean_macro_f1": 0.23495449685423858,
+          "sd_macro_f1": 0.0057388987524714325,
+          "se_macro_f1": 0.0025665135453029723,
+          "mean_accuracy": 0.26596036186879046,
+          "converged_all_folds": true,
+          "seconds": 25.268394957995042
+        },
+        {
+          "value": "word+char+position",
+          "spec": {
+            "family": "logistic",
+            "strength": 0.1,
+            "class_weight": "balanced",
+            "context": 4,
+            "features": "word+char+position"
+          },
+          "description": "logistic (C=0.1, class_weight=balanced), context=4, features=word+char+position",
+          "fold_macro_f1": [
+            0.22362499428657698,
+            0.21717352911179147,
+            0.2197635540332809,
+            0.22340544236278426,
+            0.21229873571171853
+          ],
+          "mean_macro_f1": 0.21925325110123045,
+          "sd_macro_f1": 0.0047250335366513805,
+          "se_macro_f1": 0.002113099236783746,
+          "mean_accuracy": 0.2688881764694602,
+          "converged_all_folds": true,
+          "seconds": 28.422795959020732
+        }
+      ],
+      "best_mean": 0.23730675583804905,
+      "best_value": "word",
+      "one_se_threshold": 0.23483209803052582,
+      "chosen_value": "word",
+      "chosen_spec": {
+        "family": "logistic",
+        "strength": 0.1,
+        "class_weight": "balanced",
+        "context": 4,
+        "features": "word"
+      }
+    }
+  ],
+  "selected": {
+    "family": "logistic",
+    "strength": 0.1,
+    "class_weight": "balanced",
+    "context": 4,
+    "features": "word"
+  },
+  "selected_description": "logistic (C=0.1, class_weight=balanced), context=4, features=word",
+  "unique_configurations": 16
+}

@@ -73,16 +73,6 @@
     "validation": 2722,
     "test": 2589
   },
-  "eligible_strategy_counts": {
-    "Question": 3336,
-    "Affirmation and Reassurance": 2817,
-    "Others": 3146,
-    "Information": 1214,
-    "Self-disclosure": 1713,
-    "Providing Suggestions": 2948,
-    "Restatement or Paraphrasing": 1085,
-    "Reflection of feelings": 1434
-  },
   "split_strategy_counts": {
     "train": {
       "Question": 2324,
@@ -113,6 +103,35 @@
       "Affirmation and Reassurance": 384,
       "Self-disclosure": 262,
       "Information": 185
+    }
+  },
+  "split_position_bin_counts": {
+    "train": {
+      "turn_0_2": 859,
+      "turn_3_5": 1297,
+      "turn_6_9": 1771,
+      "turn_10_14": 2185,
+      "turn_15_19": 2143,
+      "turn_20_29": 2729,
+      "turn_30_plus": 1398
+    },
+    "validation": {
+      "turn_3_5": 288,
+      "turn_6_9": 382,
+      "turn_10_14": 479,
+      "turn_15_19": 462,
+      "turn_20_29": 616,
+      "turn_30_plus": 318,
+      "turn_0_2": 177
+    },
+    "test": {
+      "turn_0_2": 176,
+      "turn_3_5": 288,
+      "turn_6_9": 377,
+      "turn_10_14": 475,
+      "turn_15_19": 467,
+      "turn_20_29": 571,
+      "turn_30_plus": 235
     }
   }
 }

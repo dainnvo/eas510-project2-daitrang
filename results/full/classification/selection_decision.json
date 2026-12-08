@@ -1,0 +1,14 @@
+{
+  "validation_rule": "CV-selected replaces interim only if its validation macro-F1 is higher",
+  "validation_winner": "selected",
+  "final_spec": {
+    "family": "logistic",
+    "strength": 0.1,
+    "class_weight": "balanced",
+    "context": 4,
+    "features": "word"
+  },
+  "final_description": "logistic (C=0.1, class_weight=balanced), context=4, features=word",
+  "locked_in_config": true,
+  "note": ""
+}

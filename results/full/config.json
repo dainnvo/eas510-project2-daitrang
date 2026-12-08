@@ -1,9 +1,10 @@
 {
   "SEED": 510,
-  "CONTEXT_MESSAGES": 6,
   "TRAIN_FRACTION": 0.7,
   "VALIDATION_FRACTION": 0.15,
-  "SAMPLE_CONVERSATIONS": 80,
+  "SAMPLE_CONVERSATIONS": 100,
+  "SAMPLE_FILE": "data/sample/esconv_sample.json",
+  "FULL_FILE": "data/raw/ESConv.json",
   "SOURCE_REPOSITORY": "https://github.com/thu-coai/Emotional-Support-Conversation",
   "SOURCE_COMMIT": "f262d062ad74cb39b17ea476facc81568ddcba24",
   "SOURCE_SHA256": {
@@ -22,7 +23,15 @@
     "Information",
     "Others"
   ],
-  "TFIDF": {
+  "POSITION_BIN_EDGES": [
+    3,
+    6,
+    10,
+    15,
+    20,
+    30
+  ],
+  "WORD_TFIDF": {
     "lowercase": true,
     "ngram_range": [
       1,
@@ -36,14 +45,129 @@
     "stop_words": null,
     "token_pattern": "(?u)\\b\\w\\w+\\b"
   },
+  "CHAR_TFIDF": {
+    "analyzer": "char_wb",
+    "lowercase": true,
+    "ngram_range": [
+      2,
+      5
+    ],
+    "min_df": 2,
+    "max_features": 50000,
+    "sublinear_tf": true,
+    "smooth_idf": true,
+    "norm": "l2"
+  },
   "LOGISTIC": {
-    "C": 1.0,
     "l1_ratio": 0.0,
     "fit_intercept": true,
     "solver": "lbfgs",
-    "max_iter": 1000,
+    "max_iter": 2000,
     "tol": 0.0001,
-    "class_weight": null,
     "random_state": 510
+  },
+  "LINEAR_SVM": {
+    "loss": "squared_hinge",
+    "dual": "auto",
+    "max_iter": 10000,
+    "tol": 0.0001,
+    "random_state": 510
+  },
+  "INTERIM_MODEL": {
+    "family": "logistic",
+    "strength": 1.0,
+    "class_weight": null,
+    "context": 6,
+    "features": "word"
+  },
+  "CV_FOLDS": 5,
+  "SELECTION_METRIC": "macro_f1",
+  "SWEEP_STAGES": [
+    [
+      "A1_class_weight",
+      "class_weight",
+      [
+        null,
+        "balanced"
+      ]
+    ],
+    [
+      "A2_model_family",
+      "family",
+      [
+        "complement_nb",
+        "logistic",
+        "linear_svm"
+      ]
+    ],
+    [
+      "A3_regularization",
+      "strength",
+      {
+        "logistic": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "linear_svm": [
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0
+        ],
+        "complement_nb": [
+          3.0,
+          1.0,
+          0.3,
+          0.1
+        ]
+      }
+    ],
+    [
+      "A4_context_messages",
+      "context",
+      [
+        1,
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    ],
+    [
+      "A5_features",
+      "features",
+      [
+        "word",
+        "word+position",
+        "word+char",
+        "word+char+position"
+      ]
+    ]
+  ],
+  "FAMILY_DEFAULT_STRENGTH": {
+    "logistic": 1.0,
+    "linear_svm": 1.0,
+    "complement_nb": 1.0
+  },
+  "LEARNING_CURVE_FRACTIONS": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "BOOTSTRAP_RESAMPLES": 1000,
+  "EVALUATE_TEST": false,
+  "FINAL_MODEL": {
+    "family": "logistic",
+    "strength": 0.1,
+    "class_weight": "balanced",
+    "context": 4,
+    "features": "word"
   }
 }

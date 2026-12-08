@@ -1,0 +1,505 @@
+{
+  "split": "validation",
+  "higher_is_better": true,
+  "model_specs": {
+    "interim": {
+      "family": "logistic",
+      "strength": 1.0,
+      "class_weight": null,
+      "context": 6,
+      "features": "word"
+    },
+    "selected": {
+      "family": "logistic",
+      "strength": 0.1,
+      "class_weight": "balanced",
+      "context": 4,
+      "features": "word"
+    }
+  },
+  "models": {
+    "majority": {
+      "n_examples": 2722,
+      "accuracy": 0.19581190301249082,
+      "macro_f1": 0.04093701996927803,
+      "weighted_f1": 0.06412764627075736,
+      "per_class": {
+        "Question": {
+          "precision": 0.19581190301249082,
+          "recall": 1.0,
+          "f1-score": 0.32749615975422425,
+          "support": 533.0
+        },
+        "Restatement or Paraphrasing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 153.0
+        },
+        "Reflection of feelings": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 236.0
+        },
+        "Self-disclosure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 278.0
+        },
+        "Affirmation and Reassurance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 425.0
+        },
+        "Providing Suggestions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 438.0
+        },
+        "Information": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 177.0
+        },
+        "Others": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 482.0
+        },
+        "accuracy": 0.19581190301249082,
+        "macro avg": {
+          "precision": 0.024476487876561353,
+          "recall": 0.125,
+          "f1-score": 0.04093701996927803,
+          "support": 2722.0
+        },
+        "weighted avg": {
+          "precision": 0.038342301361373114,
+          "recall": 0.19581190301249082,
+          "f1-score": 0.06412764627075736,
+          "support": 2722.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "Question",
+        "Restatement or Paraphrasing",
+        "Reflection of feelings",
+        "Self-disclosure",
+        "Affirmation and Reassurance",
+        "Providing Suggestions",
+        "Information",
+        "Others"
+      ],
+      "confusion_matrix": [
+        [
+          533,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          153,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          236,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          278,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          425,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          438,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          177,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          482,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "interim": {
+      "n_examples": 2722,
+      "accuracy": 0.30455547391623805,
+      "macro_f1": 0.18903399016633543,
+      "weighted_f1": 0.2557676001498023,
+      "per_class": {
+        "Question": {
+          "precision": 0.40062597809076683,
+          "recall": 0.4803001876172608,
+          "f1-score": 0.43686006825938567,
+          "support": 533.0
+        },
+        "Restatement or Paraphrasing": {
+          "precision": 0.2857142857142857,
+          "recall": 0.026143790849673203,
+          "f1-score": 0.04790419161676647,
+          "support": 153.0
+        },
+        "Reflection of feelings": {
+          "precision": 0.1,
+          "recall": 0.00423728813559322,
+          "f1-score": 0.008130081300813009,
+          "support": 236.0
+        },
+        "Self-disclosure": {
+          "precision": 0.15151515151515152,
+          "recall": 0.017985611510791366,
+          "f1-score": 0.03215434083601286,
+          "support": 278.0
+        },
+        "Affirmation and Reassurance": {
+          "precision": 0.2024793388429752,
+          "recall": 0.23058823529411765,
+          "f1-score": 0.2156215621562156,
+          "support": 425.0
+        },
+        "Providing Suggestions": {
+          "precision": 0.25452488687782804,
+          "recall": 0.5136986301369864,
+          "f1-score": 0.340393343419062,
+          "support": 438.0
+        },
+        "Information": {
+          "precision": 0.5,
+          "recall": 0.005649717514124294,
+          "f1-score": 0.0111731843575419,
+          "support": 177.0
+        },
+        "Others": {
+          "precision": 0.3643292682926829,
+          "recall": 0.495850622406639,
+          "f1-score": 0.4200351493848858,
+          "support": 482.0
+        },
+        "accuracy": 0.30455547391623805,
+        "macro avg": {
+          "precision": 0.28239861366671126,
+          "recall": 0.22180676043314823,
+          "f1-score": 0.18903399016633543,
+          "support": 2722.0
+        },
+        "weighted avg": {
+          "precision": 0.28824815243780416,
+          "recall": 0.30455547391623805,
+          "f1-score": 0.2557676001498023,
+          "support": 2722.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "Question",
+        "Restatement or Paraphrasing",
+        "Reflection of feelings",
+        "Self-disclosure",
+        "Affirmation and Reassurance",
+        "Providing Suggestions",
+        "Information",
+        "Others"
+      ],
+      "confusion_matrix": [
+        [
+          256,
+          4,
+          0,
+          5,
+          86,
+          111,
+          0,
+          71
+        ],
+        [
+          73,
+          4,
+          2,
+          0,
+          33,
+          27,
+          0,
+          14
+        ],
+        [
+          60,
+          1,
+          1,
+          5,
+          50,
+          80,
+          0,
+          39
+        ],
+        [
+          51,
+          2,
+          2,
+          5,
+          46,
+          109,
+          0,
+          63
+        ],
+        [
+          74,
+          3,
+          2,
+          4,
+          98,
+          143,
+          0,
+          101
+        ],
+        [
+          40,
+          0,
+          0,
+          9,
+          75,
+          225,
+          1,
+          88
+        ],
+        [
+          18,
+          0,
+          3,
+          1,
+          45,
+          68,
+          1,
+          41
+        ],
+        [
+          67,
+          0,
+          0,
+          4,
+          51,
+          121,
+          0,
+          239
+        ]
+      ]
+    },
+    "selected": {
+      "n_examples": 2722,
+      "accuracy": 0.25789860396767084,
+      "macro_f1": 0.2243152704455718,
+      "weighted_f1": 0.25351210436548294,
+      "per_class": {
+        "Question": {
+          "precision": 0.5798319327731093,
+          "recall": 0.2589118198874296,
+          "f1-score": 0.35797665369649806,
+          "support": 533.0
+        },
+        "Restatement or Paraphrasing": {
+          "precision": 0.19269102990033224,
+          "recall": 0.3790849673202614,
+          "f1-score": 0.2555066079295154,
+          "support": 153.0
+        },
+        "Reflection of feelings": {
+          "precision": 0.10743801652892562,
+          "recall": 0.11016949152542373,
+          "f1-score": 0.1087866108786611,
+          "support": 236.0
+        },
+        "Self-disclosure": {
+          "precision": 0.15339233038348082,
+          "recall": 0.18705035971223022,
+          "f1-score": 0.1685575364667747,
+          "support": 278.0
+        },
+        "Affirmation and Reassurance": {
+          "precision": 0.09523809523809523,
+          "recall": 0.023529411764705882,
+          "f1-score": 0.03773584905660377,
+          "support": 425.0
+        },
+        "Providing Suggestions": {
+          "precision": 0.24930362116991645,
+          "recall": 0.408675799086758,
+          "f1-score": 0.3096885813148789,
+          "support": 438.0
+        },
+        "Information": {
+          "precision": 0.08227848101265822,
+          "recall": 0.14689265536723164,
+          "f1-score": 0.10547667342799188,
+          "support": 177.0
+        },
+        "Others": {
+          "precision": 0.46004319654427644,
+          "recall": 0.44190871369294604,
+          "f1-score": 0.4507936507936508,
+          "support": 482.0
+        },
+        "accuracy": 0.25789860396767084,
+        "macro avg": {
+          "precision": 0.2400270879438493,
+          "recall": 0.24452790229462334,
+          "f1-score": 0.2243152704455718,
+          "support": 2722.0
+        },
+        "weighted avg": {
+          "precision": 0.2911483746923027,
+          "recall": 0.25789860396767084,
+          "f1-score": 0.25351210436548294,
+          "support": 2722.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "Question",
+        "Restatement or Paraphrasing",
+        "Reflection of feelings",
+        "Self-disclosure",
+        "Affirmation and Reassurance",
+        "Providing Suggestions",
+        "Information",
+        "Others"
+      ],
+      "confusion_matrix": [
+        [
+          138,
+          95,
+          36,
+          69,
+          18,
+          101,
+          34,
+          42
+        ],
+        [
+          17,
+          58,
+          18,
+          20,
+          4,
+          23,
+          9,
+          4
+        ],
+        [
+          13,
+          33,
+          26,
+          35,
+          13,
+          61,
+          29,
+          26
+        ],
+        [
+          8,
+          27,
+          29,
+          52,
+          11,
+          76,
+          44,
+          31
+        ],
+        [
+          17,
+          47,
+          56,
+          48,
+          10,
+          125,
+          53,
+          69
+        ],
+        [
+          4,
+          12,
+          36,
+          65,
+          25,
+          179,
+          68,
+          49
+        ],
+        [
+          6,
+          7,
+          14,
+          26,
+          11,
+          58,
+          26,
+          29
+        ],
+        [
+          35,
+          22,
+          27,
+          24,
+          13,
+          95,
+          53,
+          213
+        ]
+      ]
+    }
+  }
+}

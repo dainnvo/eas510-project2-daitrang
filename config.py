@@ -65,5 +65,7 @@ LEARNING_CURVE_FRACTIONS = [0.1, 0.25, 0.5, 0.75, 1.0]
 BOOTSTRAP_RESAMPLES = 1000
 
 # Flipped to True only after the final model was locked in a separate commit.
+# Locked from the full-data sweep + validation decision (results/full/classification/).
 EVALUATE_TEST = False
-FINAL_MODEL = None
+FINAL_MODEL = {"family": "logistic", "strength": 0.1, "class_weight": "balanced",
+               "context": 4, "features": "word"}
