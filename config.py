@@ -69,3 +69,11 @@ BOOTSTRAP_RESAMPLES = 1000
 EVALUATE_TEST = True
 FINAL_MODEL = {"family": "logistic", "strength": 0.1, "class_weight": "balanced",
                "context": 4, "features": "word"}
+
+# ---- Strategy-guided retrieval responder (fixed before any retrieval evaluation) ----
+# Candidate replies come only from TRAINING-split supporter turns. The query is the same
+# past-only context window as the final classifier. "generic" returns the reply whose context
+# is most TF-IDF-cosine-similar to the query; "guided" does the same within the strategy the
+# final classifier predicts; "oracle" (evaluation only) uses the annotated strategy instead.
+RETRIEVAL = {"min_reply_words": 3, "tfidf": WORD_TFIDF}
+HUMAN_EVAL_SEED = 2026

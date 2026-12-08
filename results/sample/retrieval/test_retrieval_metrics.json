@@ -1,0 +1,193 @@
+{
+  "split": "test",
+  "examples": 170,
+  "pool_size": 914,
+  "higher_is_better": true,
+  "systems": {
+    "random": {
+      "strategy_match": 0.15294117647058825,
+      "token_f1": 0.1137336350240331,
+      "rouge_l": 0.0921202545089323,
+      "mean_context_similarity": null,
+      "mean_reply_words": 20.6,
+      "distinct_1": 0.22958309537407195,
+      "distinct_2": 0.7190876350540216,
+      "unique_reply_fraction": 0.9352941176470588
+    },
+    "generic": {
+      "strategy_match": 0.22941176470588234,
+      "token_f1": 0.13745990768564115,
+      "rouge_l": 0.11599072034905886,
+      "mean_context_similarity": 0.3406605217005715,
+      "mean_reply_words": 17.576470588235296,
+      "distinct_1": 0.19979919678714858,
+      "distinct_2": 0.5521646557842441,
+      "unique_reply_fraction": 0.6764705882352942
+    },
+    "guided": {
+      "strategy_match": 0.3,
+      "token_f1": 0.14719695059627386,
+      "rouge_l": 0.11997390888551243,
+      "mean_context_similarity": 0.29540656701136697,
+      "mean_reply_words": 17.00588235294118,
+      "distinct_1": 0.22172258734002076,
+      "distinct_2": 0.6310180080852628,
+      "unique_reply_fraction": 0.7705882352941177
+    },
+    "oracle": {
+      "strategy_match": 1.0,
+      "token_f1": 0.15117500739607584,
+      "rouge_l": 0.12308979319380071,
+      "mean_context_similarity": 0.22293545475458587,
+      "mean_reply_words": 17.18235294117647,
+      "distinct_1": 0.22731941116056145,
+      "distinct_2": 0.6884769174845511,
+      "unique_reply_fraction": 0.8823529411764706
+    }
+  },
+  "reference_reply_words": 21.011764705882353,
+  "classifier_accuracy_on_split": 0.3,
+  "bootstrap": {
+    "strategy_match": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 15,
+      "systems": {
+        "random": {
+          "point": 0.15294117647058825,
+          "ci95_low": 0.10117468076616122,
+          "ci95_high": 0.20005319148936165
+        },
+        "generic": {
+          "point": 0.22941176470588234,
+          "ci95_low": 0.16276717300712462,
+          "ci95_high": 0.2909090909090909
+        },
+        "guided": {
+          "point": 0.3,
+          "ci95_low": 0.22826086956521738,
+          "ci95_high": 0.37269138666467105
+        },
+        "oracle": {
+          "point": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.0764705882352941,
+          "ci95_low": -0.14371351047904193,
+          "ci95_high": -0.011764705882352955,
+          "fraction_replicates_le_0": 0.996
+        },
+        "guided - generic": {
+          "point": 0.07058823529411765,
+          "ci95_low": -0.00014534883720929295,
+          "ci95_high": 0.13772971298781747,
+          "fraction_replicates_le_0": 0.039
+        },
+        "oracle - generic": {
+          "point": 0.7705882352941177,
+          "ci95_low": 0.7090909090909091,
+          "ci95_high": 0.8372328269928753,
+          "fraction_replicates_le_0": 0.0
+        }
+      }
+    },
+    "token_f1": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 15,
+      "systems": {
+        "random": {
+          "point": 0.1137336350240331,
+          "ci95_low": 0.10268147668348801,
+          "ci95_high": 0.12430152015146265
+        },
+        "generic": {
+          "point": 0.13745990768564115,
+          "ci95_low": 0.11141414579596097,
+          "ci95_high": 0.16331543620041447
+        },
+        "guided": {
+          "point": 0.14719695059627386,
+          "ci95_low": 0.12311293158741735,
+          "ci95_high": 0.16986409390390847
+        },
+        "oracle": {
+          "point": 0.15117500739607584,
+          "ci95_low": 0.1303687791218531,
+          "ci95_high": 0.16969648822756375
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.023726272661608053,
+          "ci95_low": -0.045390729648105796,
+          "ci95_high": -0.001032898889629498,
+          "fraction_replicates_le_0": 0.979
+        },
+        "guided - generic": {
+          "point": 0.00973704291063271,
+          "ci95_low": -0.0018016634788373571,
+          "ci95_high": 0.01984487846350659,
+          "fraction_replicates_le_0": 0.05
+        },
+        "oracle - generic": {
+          "point": 0.013715099710434692,
+          "ci95_low": -0.002691407949195798,
+          "ci95_high": 0.030386616373629313,
+          "fraction_replicates_le_0": 0.049
+        }
+      }
+    },
+    "rouge_l": {
+      "resamples": 1000,
+      "unit": "conversation",
+      "n_conversations": 15,
+      "systems": {
+        "random": {
+          "point": 0.0921202545089323,
+          "ci95_low": 0.08295852552342149,
+          "ci95_high": 0.10095705597139167
+        },
+        "generic": {
+          "point": 0.11599072034905886,
+          "ci95_low": 0.09502500432593942,
+          "ci95_high": 0.1354697289669144
+        },
+        "guided": {
+          "point": 0.11997390888551243,
+          "ci95_low": 0.10023684853324528,
+          "ci95_high": 0.1384844460076176
+        },
+        "oracle": {
+          "point": 0.12308979319380071,
+          "ci95_low": 0.1071116790650253,
+          "ci95_high": 0.1392447723956691
+        }
+      },
+      "paired_differences": {
+        "random - generic": {
+          "point": -0.02387046584012656,
+          "ci95_low": -0.04094190072971178,
+          "ci95_high": -0.004832162654318484,
+          "fraction_replicates_le_0": 0.994
+        },
+        "guided - generic": {
+          "point": 0.003983188536453575,
+          "ci95_low": -0.003228987629814833,
+          "ci95_high": 0.011293344230806376,
+          "fraction_replicates_le_0": 0.166
+        },
+        "oracle - generic": {
+          "point": 0.007099072844741858,
+          "ci95_low": -0.0019363773462439168,
+          "ci95_high": 0.01797756556178159,
+          "fraction_replicates_le_0": 0.062
+        }
+      }
+    }
+  }
+}

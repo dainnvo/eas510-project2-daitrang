@@ -10,6 +10,7 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np
 
 import config
+from src import response_eval
 from src.pipeline import run
 
 
@@ -24,7 +25,8 @@ def main():
         context = run("full" if args.full else "sample")
     except FileNotFoundError as error:
         parser.error(str(error))
-    print(f"Saved evidence under {context['out']} ({time.perf_counter() - started:.1f} s)")
+    response_eval.run(context)
+    print(f"\nSaved evidence under {context['out']} ({time.perf_counter() - started:.1f} s)")
 
 
 if __name__ == "__main__":

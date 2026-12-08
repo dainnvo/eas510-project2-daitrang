@@ -1,0 +1,495 @@
+{
+  "description": "Fictional help-seeker scenarios written for this project (no real people, no ESConv text, no crisis or self-harm content). Each ends with a seeker message; the system chooses the next supporter reply.",
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "problem_type": "job crisis",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hi. I just found out my position is being cut at the end of the month and I don't know what to do."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "problem_type": "job crisis",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My manager keeps giving me more work than I can handle."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That sounds exhausting. How long has this been going on?"
+        },
+        {
+          "speaker": "seeker",
+          "content": "About three months now. I stay late almost every night and I'm still behind."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "problem_type": "job crisis",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I've been applying for jobs for months and I keep getting rejected."
+        },
+        {
+          "speaker": "supporter",
+          "content": "It makes sense that you feel discouraged after so many rejections."
+        },
+        {
+          "speaker": "seeker",
+          "content": "Yeah. What do you think I should do differently?"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "problem_type": "job crisis",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I made a big mistake at work today and my boss yelled at me in front of everyone."
+        },
+        {
+          "speaker": "supporter",
+          "content": "I'm sorry, that must have been embarrassing."
+        },
+        {
+          "speaker": "seeker",
+          "content": "It was. Now I'm scared to go back tomorrow."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "problem_type": "job crisis",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hello, I've been feeling really stressed because I hate my job but I can't afford to quit."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "problem_type": "job crisis",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I want to ask for a raise but I'm nervous."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That's a common feeling. Have you thought about what you would say?"
+        },
+        {
+          "speaker": "seeker",
+          "content": "Not really. I don't even know how to start that conversation."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "problem_type": "ongoing depression",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hi. I've been feeling down for a few weeks and I don't really enjoy anything anymore."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "problem_type": "ongoing depression",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Lately I just stay in bed most of the weekend."
+        },
+        {
+          "speaker": "supporter",
+          "content": "It sounds like your energy has been really low."
+        },
+        {
+          "speaker": "seeker",
+          "content": "Yes, and then I feel guilty because I didn't get anything done."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "problem_type": "ongoing depression",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I feel lonely since I moved to a new city for work."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Moving somewhere new can be really isolating."
+        },
+        {
+          "speaker": "seeker",
+          "content": "Do you have any ideas for how I could meet people?"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "problem_type": "ongoing depression",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Everyone around me seems happy and I feel like I'm falling behind in life."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Comparing ourselves to others can be really painful."
+        },
+        {
+          "speaker": "seeker",
+          "content": "I know, but I can't stop doing it, especially on social media."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S11",
+      "problem_type": "ongoing depression",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hello. Winter always makes me feel so tired and sad, and it's starting again."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S12",
+      "problem_type": "breakup with partner",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hi, my girlfriend broke up with me last week after four years."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S13",
+      "problem_type": "breakup with partner",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My ex and I broke up two months ago but I keep checking his profile."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That's understandable after a long relationship."
+        },
+        {
+          "speaker": "seeker",
+          "content": "I know it's not healthy. I just can't seem to let go."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S14",
+      "problem_type": "breakup with partner",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I think my partner and I are growing apart."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Have you been able to talk with them about how you feel?"
+        },
+        {
+          "speaker": "seeker",
+          "content": "No, I'm afraid it will start a fight. How should I bring it up?"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S15",
+      "problem_type": "breakup with partner",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My partner moved abroad for school and the distance is really hard."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Long-distance relationships can be challenging."
+        },
+        {
+          "speaker": "seeker",
+          "content": "We barely talk now because of the time difference."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S16",
+      "problem_type": "breakup with partner",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hello. I found out my boyfriend was talking to someone else behind my back."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S17",
+      "problem_type": "problems with friends",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hi. My best friend hasn't replied to my messages for two weeks and I don't know why."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S18",
+      "problem_type": "problems with friends",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My friends made plans without me again."
+        },
+        {
+          "speaker": "supporter",
+          "content": "It hurts to feel left out."
+        },
+        {
+          "speaker": "seeker",
+          "content": "It does. I'm starting to think they don't actually like me."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S19",
+      "problem_type": "problems with friends",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "A friend borrowed money from me and hasn't paid it back."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That puts you in an uncomfortable position."
+        },
+        {
+          "speaker": "seeker",
+          "content": "Yes. How can I ask for it without ruining the friendship?"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S20",
+      "problem_type": "problems with friends",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I had an argument with my roommate about cleaning."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Shared living spaces can cause a lot of tension."
+        },
+        {
+          "speaker": "seeker",
+          "content": "Now we're not even talking to each other and it's awkward at home."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S21",
+      "problem_type": "academic pressure",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hi. I have three final exams next week and I feel like I'm going to fail all of them."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S22",
+      "problem_type": "academic pressure",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My parents expect me to get straight A's."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That sounds like a lot of pressure."
+        },
+        {
+          "speaker": "seeker",
+          "content": "It is. I got a B on my midterm and I'm scared to tell them."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S23",
+      "problem_type": "academic pressure",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I'm struggling to keep up with my thesis."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Writing a thesis is a huge task. What part feels hardest?"
+        },
+        {
+          "speaker": "seeker",
+          "content": "Just getting started each day. Do you have any tips?"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S24",
+      "problem_type": "academic pressure",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I'm not sure I chose the right major."
+        },
+        {
+          "speaker": "supporter",
+          "content": "It's common to have doubts about that."
+        },
+        {
+          "speaker": "seeker",
+          "content": "I've already finished two years though, so changing feels like wasting time."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S25",
+      "problem_type": "academic pressure",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hello, I didn't get into the graduate program I really wanted."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S26",
+      "problem_type": "issues with parents",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My mom criticizes everything I do."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That sounds really frustrating."
+        },
+        {
+          "speaker": "seeker",
+          "content": "Even when I visit her, she just points out what I'm doing wrong."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S27",
+      "problem_type": "procrastination",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I keep putting things off until the last minute."
+        },
+        {
+          "speaker": "supporter",
+          "content": "Many people struggle with procrastination."
+        },
+        {
+          "speaker": "seeker",
+          "content": "What can I do to actually start earlier?"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S28",
+      "problem_type": "sleep problems",
+      "stage": "early",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "Hi. I haven't been able to sleep well for weeks because my mind keeps racing at night."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S29",
+      "problem_type": "appearance anxiety",
+      "stage": "middle",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "I've been feeling bad about how I look lately."
+        },
+        {
+          "speaker": "supporter",
+          "content": "I'm sorry you've been feeling that way."
+        },
+        {
+          "speaker": "seeker",
+          "content": "I avoid taking photos and sometimes I don't want to go out."
+        }
+      ]
+    },
+    {
+      "scenario_id": "S30",
+      "problem_type": "issues with children",
+      "stage": "late",
+      "dialog": [
+        {
+          "speaker": "seeker",
+          "content": "My teenage son barely talks to me anymore."
+        },
+        {
+          "speaker": "supporter",
+          "content": "That must be hard as a parent."
+        },
+        {
+          "speaker": "seeker",
+          "content": "I want to reconnect with him but I don't know how."
+        }
+      ]
+    }
+  ]
+}
