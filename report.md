@@ -18,7 +18,7 @@ chosen model (balanced class weights, C = 0.1, four messages of context) reached
 weighting produced most of the gain; position features and character n-grams did not help, and the learning
 curve was flat. In a retrieval responder that reuses training replies, restricting candidates to the predicted
 strategy raised strategy agreement with the real reply from 0.205 to 0.291 but did not change word overlap
-(token-F1 0.125 vs 0.126). HUMAN_ABSTRACT_PENDING Strategy prediction is learnable but weak (29% accuracy over
+(token-F1 0.125 vs 0.126). One human rater preferred each method eight times, with one tie. Strategy prediction is learnable but weak (29% accuracy over
 eight labels), and nothing here measures clinical helpfulness.
 
 ## 1. Introduction
@@ -156,12 +156,12 @@ before any retrieval evaluation (`420c4ba`).
 **Human evaluation.** The protocol ([docs/human_evaluation.md](docs/human_evaluation.md)) and 30 fictional
 scenarios (ESConv-like problems at early, middle and late stages, no crisis content) were committed before any
 reply was generated for them. Guided and generic replies appear as A/B in seeded random order, and identical
-pairs are excluded. I rated each reply from 1 to 5 for empathy, relevance and helpfulness, flagged safety
+pairs are excluded. A human participant rated each reply from 1 to 5 for empathy, relevance and helpfulness, flagged safety
 concerns, and chose a preference. The primary test is an exact sign test on preferences; the secondary analysis
 uses paired differences with bootstrap intervals and Wilcoxon tests.
 
 **Configuration.** Seeds, hyperparameters and the locked model are in `config.py`. Each run saves its
-configuration and environment, and the full run checks that the protocol still selects the locked model.
+configuration and environment. The full run reports any re-selection difference and evaluates the locked model.
 
 ## 5. Results
 
@@ -283,7 +283,28 @@ al., 2016).
 <a id="human-evaluation"></a>
 ### 5.5 Human evaluation (RQ2, blind)
 
-HUMAN_EVAL_RESULTS_PENDING
+Of 30 scenarios, 13 produced identical replies and were excluded as planned. On the remaining 17 pairs,
+the participant preferred guided retrieval **8 times**, generic retrieval **8 times**, and recorded **1 tie**
+(two-sided exact sign test, **p = 1.0**). There is no preference advantage in this small sample.
+
+| Criterion (1–5, higher is better) | Guided | Generic | Paired difference [95% CI] |
+|---|---:|---:|---:|
+| Empathy | 2.53 | 2.41 | +0.12 [−0.65, 0.88] |
+| Relevance | 2.94 | 2.88 | +0.06 [−1.12, 1.18] |
+| Helpfulness | 2.00 | 2.06 | −0.06 [−0.88, 0.71] |
+
+Every secondary interval includes zero. Safety concerns were flagged for two guided and four generic replies;
+these counts are descriptive, not a safety validation.
+
+The participant supplied the scores in chat; Copilot transcribed them unchanged, including confirmation that
+"yes" meant a safety concern for the first three pairs. An earlier AI-generated file was superseded and is not
+used. System identities were hidden, but assistant commentary highlighted an offensive reply before rating.
+This was not an independently administered study.
+
+Sources: [human scores](data/human_eval/scores_full.csv),
+[analysis](results/full/human_eval/analysis.json), [rater disclosure](data/human_eval/rater.json).
+
+![Human preferences are tied at eight wins per method with one tie; mean criterion ratings are similar.](results/full/figures/human_eval.png)
 
 <a id="reproducibility-checks"></a>
 ### 5.6 Reproducibility
@@ -311,7 +332,8 @@ than it predicts what a supporter will actually do.
 
 **RQ2: no measurable gain in reply overlap.** Guided retrieval picks replies of the predicted strategy far more
 often, but they resemble the real reply no more than generic retrieval's do. Even a perfect classifier would help
-little, because restricting by strategy gives up context match. HUMAN_EVAL_DISCUSSION_PENDING
+little, because restricting by strategy gives up context match. Human preferences were also tied (8–8, one tie);
+the wide rating intervals do not establish equivalence.
 
 ### 6.2 Trade-offs and unsuccessful attempts
 
@@ -342,8 +364,8 @@ them.
 - **Safety.** Retrieved replies are unfiltered crowd-worker text. One reply in the human evaluation was a profane,
   misogynistic remark copied verbatim from ESConv's training data. Without filtering, this kind of system is unsafe
   for distressed users.
-- **Human evaluation.** One rater, who is also the system's author and not a clinician, rated a small set of
-  fictional scenarios.
+- **Human evaluation.** One participant rated a small fictional sample through AI-assisted administration;
+  no clinical expertise or independent assessment was established.
 - **Scope.** Nothing here shows that strategy-guided replies help real people.
 
 ### 6.4 Next steps
@@ -403,7 +425,8 @@ Tu, Q., Li, Y., Cui, J., Wang, B., Wen, J.-R., & Yan, R. (2022). MISC: A mixed s
 
 This is an individual project. I wrote the proposal, chose ESConv and the research direction, decided the scope
 change from a generator to a retrieval responder, approved each methodological decision before it was run, and
-did all human ratings myself, blind.
+obtained explicit human ratings through the project conversation. The rater is described in
+[rater.json](data/human_eval/rater.json); the scores are not attributed to an AI.
 
 **AI tools used.**
 - **OpenAI Codex** (before the November 23 checkpoint) helped implement the original data pipeline, leakage
@@ -417,14 +440,15 @@ did all human ratings myself, blind.
 **How the outputs were checked.**
 - Unit tests cover leakage, fold grouping, context-length invariance and agreement of the fast macro-F1 with
   scikit-learn.
-- The full run re-derives the locked model and stops if it differs.
+- The full run re-derives the selection and reports platform differences while evaluating the locked model.
 - Metrics were recomputed from the saved prediction files.
 - Fresh-clone runs in Linux containers were offline and memory-limited.
-- I reviewed every scenario before rating, rated the replies without unblinding, and checked the numbers in this
-  report against the files in `results/full/`.
-- I checked each reference against its published source.
+- The human participant supplied every rating explicitly; Copilot transcribed those values and preferences.
+- The reported classifier metrics were recalculated from saved predictions. Reference verification and the
+  student's final review remain outstanding.
 
-The AI tools did not produce any of the human ratings. All reported numbers come from code in this repository.
+An earlier AI-generated ratings file was committed, then superseded by explicit human responses. Only the human
+responses are used in the reported rating analysis. All aggregate results are calculated by repository code.
 
 ## Appendix A. Reproducibility measurements
 
@@ -469,4 +493,4 @@ decision ([posthoc_position_interaction.json](results/full/classification/postho
 | `40c855a` | single test evaluation |
 | `420c4ba` | retrieval design, scenarios and rubric committed before any scenario reply existed |
 | `f9f0b4a` | blind rating sheet generated |
-| SCORES_COMMIT_PENDING | completed blind ratings committed before unblinding |
+| `0ec64e0` | explicit human ratings committed, superseding AI-generated scores, before the human-score analysis |

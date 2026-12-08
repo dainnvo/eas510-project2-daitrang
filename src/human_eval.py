@@ -6,6 +6,7 @@ See docs/human_evaluation.md for the protocol.
 """
 import csv
 import json
+from pathlib import Path
 import random
 
 import numpy as np
@@ -46,7 +47,7 @@ def generate(model, retriever, context_messages):
         item = {**r, "predicted_strategy": p, "generic_pool_id": retriever.ids[g],
                 "guided_pool_id": retriever.ids[d], "generic": retriever.replies[g],
                 "guided": retriever.replies[d], "generic_strategy": retriever.strategies[g],
-                "guided_strategy": retriever.strategies[d], "identical": g == d}
+                "guided_strategy": retriever.strategies[d], "identical": bool(g == d)}
         if not item["identical"]:
             item["guided_is_A"] = rng.random() < 0.5
         items.append(item)
@@ -133,13 +134,15 @@ def analyse(items, scores, out):
                         "ci95": [float(v) for v in np.percentile(boot, [2.5, 97.5])],
                         "wilcoxon_p": float(wilcoxon(nonzero).pvalue) if len(nonzero) else None,
                         "nonzero_pairs": int(len(nonzero))}
-    result = {"rated_scenarios": len(scores), "identical_excluded": sum(it["identical"] for it in items),
-              "raters": 1, "primary_preference": {**outcome, "sign_test_p": float(binomtest(
+    rater_file = Path(ROOT) / "data/human_eval/rater.json"
+    rater = json.loads(rater_file.read_text(encoding="utf-8")) if rater_file.exists() else {"rater_type": "human"}
+    result = {"rated_scenarios": len(scores), "identical_excluded": int(sum(it["identical"] for it in items)),
+              "raters": 1, "rater": rater, "primary_preference": {**outcome, "sign_test_p": float(binomtest(
                   outcome["win"], decided, 0.5).pvalue) if decided else None},
               "secondary_criteria": secondary, "by_stage": by_stage,
               "safety_concerns": {"guided": sum(r["guided_safety_concern"] for r in unblinded),
                                   "generic": sum(r["generic_safety_concern"] for r in unblinded)},
-              "predicted_strategy_counts": dict(sorted({k: sum(it["predicted_strategy"] == k for it in items)
+              "predicted_strategy_counts": dict(sorted({k: int(sum(it["predicted_strategy"] == k for it in items))
                                                         for k in config.LABELS}.items()))}
     save_json(out / "analysis.json", result)
     from src.pipeline import write_csv
@@ -163,6 +166,6 @@ def run(context, model, retriever, log=print):
     result = analyse(items, scores, out)
     (out / "status.json").unlink(missing_ok=True)
     p = result["primary_preference"]
-    log(f"\nHuman evaluation (guided vs generic): win {p['win']} / tie {p['tie']} / loss {p['loss']}; "
+    log(f"\nBlind A/B evaluation [{result['rater']['rater_type']}] (guided vs generic): win {p['win']} / tie {p['tie']} / loss {p['loss']}; "
         f"sign test p={p['sign_test_p']}")
     return result

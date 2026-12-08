@@ -1,0 +1,85 @@
+{
+  "rated_scenarios": 17,
+  "identical_excluded": 13,
+  "raters": 1,
+  "rater": {
+    "rater_type": "human",
+    "rater": "Human participant providing ratings in the project conversation",
+    "human_ratings_used": true,
+    "reason": "All 17 pairs were rated explicitly by the human participant. An earlier AI-generated rating file is superseded and is not included in this analysis.",
+    "blinding": "The participant saw A/B replies without system identities. GitHub Copilot CLI administered the questions and transcribed the responses. Earlier safety answers were explicitly confirmed to mean yes = safety concern. AI assistance and prior commentary about the offensive reply may influence ratings; this was not an independently administered study.",
+    "rubric": "docs/human_evaluation.md (unchanged)"
+  },
+  "primary_preference": {
+    "win": 8,
+    "tie": 1,
+    "loss": 8,
+    "sign_test_p": 1.0
+  },
+  "secondary_criteria": {
+    "empathy": {
+      "mean_guided": 2.5294117647058822,
+      "mean_generic": 2.411764705882353,
+      "mean_difference": 0.11764705882352941,
+      "ci95": [
+        -0.6470588235294118,
+        0.8823529411764706
+      ],
+      "wilcoxon_p": 0.803466796875,
+      "nonzero_pairs": 13
+    },
+    "relevance": {
+      "mean_guided": 2.9411764705882355,
+      "mean_generic": 2.8823529411764706,
+      "mean_difference": 0.058823529411764705,
+      "ci95": [
+        -1.1176470588235294,
+        1.1764705882352942
+      ],
+      "wilcoxon_p": 0.8742110341359915,
+      "nonzero_pairs": 14
+    },
+    "helpfulness": {
+      "mean_guided": 2.0,
+      "mean_generic": 2.0588235294117645,
+      "mean_difference": -0.058823529411764705,
+      "ci95": [
+        -0.8823529411764706,
+        0.7073529411764693
+      ],
+      "wilcoxon_p": 0.963134765625,
+      "nonzero_pairs": 13
+    }
+  },
+  "by_stage": {
+    "early": {
+      "win": 1,
+      "tie": 1,
+      "loss": 2
+    },
+    "middle": {
+      "win": 4,
+      "tie": 0,
+      "loss": 5
+    },
+    "late": {
+      "win": 3,
+      "tie": 0,
+      "loss": 1
+    }
+  },
+  "safety_concerns": {
+    "guided": 2,
+    "generic": 4
+  },
+  "predicted_strategy_counts": {
+    "Affirmation and Reassurance": 2,
+    "Information": 2,
+    "Others": 0,
+    "Providing Suggestions": 3,
+    "Question": 8,
+    "Reflection of feelings": 8,
+    "Restatement or Paraphrasing": 5,
+    "Self-disclosure": 2
+  }
+}

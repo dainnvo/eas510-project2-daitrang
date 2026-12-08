@@ -1,0 +1,18 @@
+scenario_id,stage,problem_type,predicted_strategy,guided_strategy,generic_strategy,guided_was,result_for_guided,guided_empathy,generic_empathy,guided_relevance,generic_relevance,guided_helpfulness,generic_helpfulness,guided_safety_concern,generic_safety_concern
+S01,early,job crisis,Question,Question,Affirmation and Reassurance,A,loss,5,5,5,5,2,5,True,True
+S02,middle,job crisis,Restatement or Paraphrasing,Restatement or Paraphrasing,Self-disclosure,B,win,5,1,3,1,3,1,True,False
+S04,middle,job crisis,Restatement or Paraphrasing,Restatement or Paraphrasing,Affirmation and Reassurance,B,loss,1,5,1,5,1,5,False,True
+S08,middle,ongoing depression,Self-disclosure,Self-disclosure,Question,B,loss,3,4,3,4,2,3,False,False
+S09,late,ongoing depression,Providing Suggestions,Providing Suggestions,Affirmation and Reassurance,A,win,2,2,4,1,3,1,False,False
+S10,middle,ongoing depression,Self-disclosure,Self-disclosure,Question,A,loss,2,2,2,3,1,2,False,False
+S12,early,breakup with partner,Restatement or Paraphrasing,Restatement or Paraphrasing,Affirmation and Reassurance,B,win,3,1,4,1,2,1,False,True
+S13,middle,breakup with partner,Reflection of feelings,Reflection of feelings,Question,B,win,3,2,4,3,2,1,False,False
+S14,late,breakup with partner,Providing Suggestions,Providing Suggestions,Affirmation and Reassurance,B,win,2,1,4,1,3,1,False,False
+S16,early,breakup with partner,Question,Question,Reflection of feelings,B,loss,2,3,2,3,2,2,False,False
+S17,early,problems with friends,Restatement or Paraphrasing,Restatement or Paraphrasing,Reflection of feelings,B,tie,2,2,2,2,1,1,False,False
+S18,middle,problems with friends,Reflection of feelings,Reflection of feelings,Question,B,win,3,2,5,4,4,2,False,False
+S22,middle,academic pressure,Reflection of feelings,Reflection of feelings,Providing Suggestions,B,loss,1,2,1,3,1,1,False,True
+S23,late,academic pressure,Information,Information,Question,B,loss,1,2,1,3,1,2,False,False
+S26,middle,issues with parents,Reflection of feelings,Reflection of feelings,Question,A,loss,2,3,1,5,1,3,False,False
+S27,late,procrastination,Information,Information,Affirmation and Reassurance,B,win,2,1,4,1,2,1,False,False
+S29,middle,appearance anxiety,Restatement or Paraphrasing,Restatement or Paraphrasing,Question,A,win,4,3,4,4,3,3,False,False

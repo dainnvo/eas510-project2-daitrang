@@ -132,7 +132,7 @@ readable `booklet.md`. The completed ratings are in `data/human_eval/scores_full
 **Chat demo.** `python main.py --chat` (or `--chat --full`) starts a small command-line demo of the strategy-guided
 responder. It is a course demo, **not a support service**, and it can return irrelevant or inappropriate replies.
 
-**Tests.** `python -m unittest discover -s tests -v` runs 9 tests. They check that:
+**Tests.** `python -m unittest discover -s tests -v` runs 10 tests. They check that:
 - reply and future text never enter the input;
 - conversations never cross a split or a CV fold;
 - vectorizers are fitted only on training rows;
@@ -161,4 +161,5 @@ metrics come from scikit-learn; no ESConv model code was copied. The full refere
 Contributions and AI Assistance statement are in [report.md](report.md#contributions-and-ai-assistance). In short:
 OpenAI Codex helped build the interim pipeline, and GitHub Copilot CLI helped design and implement the final
 experiments and draft the documentation and report. I chose the project, approved each design decision, did the
-blind ratings, and reviewed and checked the results and text.
+human-rating process. The participant supplied all 17 ratings; Copilot transcribed them unchanged. An earlier
+AI-generated rating file is superseded and is not used. Final student review remains required.

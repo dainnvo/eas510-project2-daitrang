@@ -265,7 +265,8 @@ def figures(context, split, final_name):
         axes[1].set_ylim(1, 5)
         axes[1].set_ylabel("Mean rating (1–5, higher is better)")
         axes[1].legend(fontsize=7)
-        fig.suptitle(f"Human evaluation on {h['rated_scenarios']} fictional scenarios, one blind rater", fontsize=9)
+        fig.suptitle(f"Blind A/B evaluation on {h['rated_scenarios']} fictional scenarios; rater: "
+                     f"{h.get('rater', {}).get('rater_type', 'human')}", fontsize=9)
         fig.tight_layout()
         fig.savefig(fig_dir / "human_eval.png")
         plt.close(fig)
