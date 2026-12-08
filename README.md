@@ -53,7 +53,8 @@ tests/               leakage and correctness tests
 
 | Platform | Python | Use |
 |---|---|---|
-| Linux (Docker `python:3.14-slim`, Debian, CPU only, `--network none`, 8 GB limit) | 3.14 | reference platform for all committed results |
+| Linux arm64 (Docker `python:3.14-slim`, Debian, CPU only, `--network none`, 8 GB limit) | 3.14 | reference platform for all committed results |
+| Linux x86-64 (same image, emulated) | 3.14 | fresh-clone check; see tolerance below |
 | macOS 26.6 (Apple silicon) | 3.13.7 | development |
 | Windows 11 | 3.14.7 | interim checkpoint only |
 
@@ -101,10 +102,14 @@ Outputs go to [results/sample/](results/sample/):
 - `figures/`.
 
 **Tolerance.** On the same platform and package versions, a rerun reproduces every metric exactly; only timing
-fields change. Linux arm64 and macOS arm64 produce identical sample and headline full-data metrics. Across CPU
-architectures and BLAS builds, the lbfgs solver can stop at slightly different points. We measured differences of
-up to about 0.002 in macro-F1 for individual models (see [report.md](report.md#reproducibility-checks)). Treat
-differences below 0.005 as numerical variation.
+fields change.
+- **Linux arm64 and macOS arm64:** identical results.
+- **Linux x86-64:** sample interim validation macro-F1 is 0.1206 instead of 0.1210. Full-data metrics move by at
+  most 0.0015; the locked final model's test macro-F1 is 0.2622 vs 0.2620.
+
+Treat differences below 0.005 as numerical variation. On x86-64, `--full` also prints a WARNING: there, the
+selection protocol's one-SE rule narrowly prefers C = 0.3 over the locked C = 0.1. The run still evaluates the
+locked model (see [report.md](report.md#reproducibility-checks)).
 
 ## Reproduce the full experiment
 

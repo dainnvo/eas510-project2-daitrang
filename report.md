@@ -288,11 +288,15 @@ HUMAN_EVAL_RESULTS_PENDING
 <a id="reproducibility-checks"></a>
 ### 5.6 Reproducibility
 
-A fresh clone in an offline, 8 GB `python:3.14-slim` Linux container reproduced every headline metric exactly
-(sample run 14 s; 9/9 tests passed; full run 213 s). Across operating systems and CPUs, the lbfgs solver can stop
-at slightly different points; the interim model scored 0.1901 validation macro-F1 on Windows and 0.1890 on Linux
-and macOS. I therefore state a tolerance of 0.005 instead of my interim README's incorrect 10⁻⁵
-([Appendix A](#appendix-a-reproducibility-measurements)).
+Fresh clones in offline, 8 GB `python:3.14-slim` Linux containers passed all 9 tests and reproduced the
+results. On arm64 every headline metric matched exactly (sample 14 s, full run 213 s). On x86-64 the locked
+model's test macro-F1 was 0.2622 instead of 0.2620, and every reported metric moved by at most 0.0015. Because the
+lbfgs solver stops at slightly different points on different CPUs, I state a tolerance of 0.005 instead of my
+interim README's incorrect 10⁻⁵. One consequence was more serious: on x86-64 the A3 one-SE decision **flipped**.
+C = 0.1 scored 0.2317 against a threshold of 0.2326, so the protocol kept C = 0.3 (validation macro-F1 0.229
+vs 0.224). The run now reports this and still evaluates the locked model
+([Appendix A](#appendix-a-reproducibility-measurements)). My selection rule was decided by a margin smaller than
+numerical noise.
 
 ## 6. Discussion
 
@@ -430,12 +434,18 @@ The AI tools did not produce any of the human ratings. All reported numbers come
 | same | tests | 1.1 s | 127 MiB | 9/9 passed |
 | same | full | 212.8 s | 618 MiB | identical headline metrics; one non-selected CV candidate (C = 10) 0.2161 vs 0.2149 |
 | macOS 26.6 arm64, Python 3.13.7 | full | 195 s | 1.2 GB | development run |
-| Windows 11, Python 3.14.7 (interim, Nov 23) | interim model | – | – | validation macro-F1 0.1901 vs 0.1890 elsewhere (36 of 2,722 predictions differ) |
+| Linux x86-64 (same image, emulated with `DOCKER_PLATFORM=linux/amd64`) | sample | 25.3 s | 281 MiB | interim validation macro-F1 0.1206 vs 0.1210; all else identical |
+| same | full | 442 s | 708 MiB | locked final test macro-F1 0.2622 (vs 0.2620), interim test 0.1945 (vs 0.1950), interim validation 0.1901 (vs 0.1890); re-selection keeps C = 0.3 (see below) |
+| Windows 11, Python 3.14.7 (interim, Nov 23) | interim model | – | – | validation macro-F1 0.1901, same as x86-64 Linux |
 
-AMD64_RESULT_PENDING
+**Selection flip on x86-64.** In stage A3, C = 0.3 scored 0.2370 ± 0.0044 and C = 0.1 scored 0.2317, below that
+platform's one-SE threshold of 0.2326. On arm64 the threshold was 0.2312, so C = 0.1 was kept. On x86-64 the
+protocol therefore continues with C = 0.3: context 4, word features, validation macro-F1 0.2291 vs 0.2243 for the
+locked model. The run logs a warning, saves both choices in `selection_decision.json`, and evaluates the locked
+model. I did not evaluate the C = 0.3 model on the test split.
 
-Commands: `scripts/verify_fresh_clone.sh` (set `DOCKER_PLATFORM=linux/amd64` for x86-64). Floating-point
-differences below 10⁻¹⁵ in bootstrap bounds are ignored.
+Commands: `scripts/verify_fresh_clone.sh` (set `DOCKER_PLATFORM=linux/amd64` for x86-64). x86-64 was emulated on
+an Apple-silicon host, so its wall times are slower than native.
 
 ## Appendix B. Post-hoc position diagnostic
 

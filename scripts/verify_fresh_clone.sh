@@ -23,7 +23,7 @@ run_offline() {
 echo "== commit $COMMIT; platform ${DOCKER_PLATFORM:-native}"
 echo "== sample run (offline)"; run_offline main.py
 echo "== tests (offline)"; run_offline -m unittest discover -s tests
-echo "== sample outputs that differ from the committed ones:"; git -C "$WORK" status --short results/sample
+echo "== sample outputs that differ from the committed ones:"; git -C "$WORK" update-index -q --really-refresh; git -C "$WORK" status --short results/sample
 docker run --rm ${PLATFORM[@]+"${PLATFORM[@]}"} -v "$WORK":/work -w /work "$IMAGE" /work/.venv/bin/python data/download.py
 echo "== full run (offline)"; run_offline main.py --full
-echo "== full outputs that differ from the committed ones:"; git -C "$WORK" status --short results/full
+echo "== full outputs that differ from the committed ones:"; git -C "$WORK" update-index -q --really-refresh; git -C "$WORK" status --short results/full

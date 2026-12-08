@@ -10,6 +10,8 @@ The bundled sample ([data/sample/esconv_sample.json](data/sample/esconv_sample.j
 
 The ESConv conversations were written by crowd workers who were asked to describe emotional difficulties; they are published openly by the dataset authors, but they can still contain personal-sounding disclosures. The sample is redistributed unchanged in substance, under the same license, for academic use only, and should not be mined for information about individuals.
 
+The human-evaluation sheet and booklet under `results/*/human_eval/` show the retrieved supporter replies (34 replies for the full data), quoted unchanged from ESConv training conversations; they are shown next to fictional scenarios written for this project, not next to their original conversations. One of these replies is offensive; it is kept unchanged because the evaluation is meant to expose what an unfiltered retrieval system can return.
+
 Full conversations and processed context files stay in local `data/raw/` and `data/processed/` folders, which are excluded from Git. The current implementation does not send ESConv text to a language-model API. The dataset license does not establish that a chatbot is clinically effective or approved for deployment.
 
 The exact source URLs and SHA-256 hashes are saved in [acquisition.json](data/source/acquisition.json). [config.py](config.py) fixes the dataset version. Running `python data/download.py` downloads or verifies the four official files and reports an error if a hash does not match.
