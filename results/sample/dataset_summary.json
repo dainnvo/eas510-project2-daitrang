@@ -1,81 +1,127 @@
 {
-  "conversations": 80,
-  "messages": 160,
+  "conversations": 100,
+  "messages": 2833,
   "conversation_field_counts": {
-    "conversation_id": 80,
-    "sample_excerpt": 80,
-    "dialog": 80
+    "conversation_id": 100,
+    "problem_type": 100,
+    "emotion_type": 100,
+    "dialog": 100
   },
   "message_field_counts": {
-    "speaker": 160,
-    "content": 160,
-    "annotation": 160
+    "speaker": 2833,
+    "content": 2833,
+    "annotation": 1383
   },
   "annotation_field_counts": {
-    "strategy": 80
+    "strategy": 1383
   },
   "speaker_counts": {
-    "seeker": 80,
-    "supporter": 80
+    "supporter": 1383,
+    "seeker": 1450
   },
   "raw_supporter_strategy_counts": {
-    "Question": 47,
-    "Affirmation and Reassurance": 3,
-    "Others": 22,
-    "Restatement or Paraphrasing": 5,
-    "Information": 2,
-    "Reflection of feelings": 1
+    "Question": 300,
+    "Others": 254,
+    "Providing Suggestions": 208,
+    "Affirmation and Reassurance": 210,
+    "Reflection of feelings": 87,
+    "Self-disclosure": 134,
+    "Information": 96,
+    "Restatement or Paraphrasing": 94
   },
   "problem_type_counts": {
-    "not included": 80
+    "job crisis": 27,
+    "breakup with partner": 18,
+    "ongoing depression": 23,
+    "academic pressure": 10,
+    "problems with friends": 15,
+    "conflict with parents": 1,
+    "Appearance Anxiety": 1,
+    "Sleep Problems": 1,
+    "Procrastination": 2,
+    "Issues with Children": 2
   },
-  "empty_message_contents": 80,
+  "empty_message_contents": 0,
   "supporters_without_strategy": 0,
-  "exact_duplicate_dialogs_beyond_first": 53,
+  "exact_duplicate_dialogs_beyond_first": 0,
   "messages_per_conversation": {
-    "min": 2,
-    "max": 2,
-    "mean": 2.0
+    "min": 16,
+    "max": 57,
+    "mean": 28.33
   },
-  "examples_after_cleaning": 80,
-  "excluded_supporter_targets": {},
+  "examples_after_cleaning": 1332,
+  "excluded_supporter_targets": {
+    "no_nonempty_prior_context": 51
+  },
   "split_conversation_counts": {
-    "train": 56,
-    "validation": 12,
-    "test": 12
+    "train": 70,
+    "validation": 15,
+    "test": 15
   },
   "split_example_counts": {
-    "train": 56,
-    "validation": 12,
-    "test": 12
-  },
-  "eligible_strategy_counts": {
-    "Question": 47,
-    "Affirmation and Reassurance": 3,
-    "Others": 22,
-    "Restatement or Paraphrasing": 5,
-    "Information": 2,
-    "Reflection of feelings": 1
+    "train": 939,
+    "validation": 223,
+    "test": 170
   },
   "split_strategy_counts": {
     "train": {
-      "Question": 33,
-      "Affirmation and Reassurance": 2,
-      "Others": 16,
-      "Restatement or Paraphrasing": 4,
-      "Information": 1
+      "Question": 172,
+      "Others": 176,
+      "Providing Suggestions": 164,
+      "Affirmation and Reassurance": 134,
+      "Reflection of feelings": 64,
+      "Self-disclosure": 99,
+      "Information": 77,
+      "Restatement or Paraphrasing": 53
     },
     "validation": {
-      "Question": 9,
-      "Information": 1,
-      "Reflection of feelings": 1,
-      "Others": 1
+      "Question": 52,
+      "Self-disclosure": 22,
+      "Restatement or Paraphrasing": 22,
+      "Others": 34,
+      "Information": 8,
+      "Affirmation and Reassurance": 49,
+      "Providing Suggestions": 21,
+      "Reflection of feelings": 15
     },
     "test": {
-      "Question": 5,
-      "Others": 5,
-      "Affirmation and Reassurance": 1,
-      "Restatement or Paraphrasing": 1
+      "Question": 35,
+      "Restatement or Paraphrasing": 19,
+      "Self-disclosure": 13,
+      "Affirmation and Reassurance": 27,
+      "Others": 34,
+      "Information": 11,
+      "Providing Suggestions": 23,
+      "Reflection of feelings": 8
+    }
+  },
+  "split_position_bin_counts": {
+    "train": {
+      "turn_0_2": 65,
+      "turn_3_5": 100,
+      "turn_6_9": 146,
+      "turn_10_14": 166,
+      "turn_15_19": 169,
+      "turn_20_29": 219,
+      "turn_30_plus": 74
+    },
+    "validation": {
+      "turn_0_2": 15,
+      "turn_3_5": 20,
+      "turn_6_9": 29,
+      "turn_10_14": 39,
+      "turn_15_19": 35,
+      "turn_20_29": 53,
+      "turn_30_plus": 32
+    },
+    "test": {
+      "turn_0_2": 14,
+      "turn_3_5": 19,
+      "turn_6_9": 28,
+      "turn_10_14": 38,
+      "turn_15_19": 32,
+      "turn_20_29": 36,
+      "turn_30_plus": 3
     }
   }
 }

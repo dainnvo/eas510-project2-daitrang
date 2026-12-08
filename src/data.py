@@ -35,7 +35,15 @@ def split_conversations(ids):
             "test": sorted(ids[n_train + n_val:])}
 
 
-def build_examples(conversations, context_messages=config.CONTEXT_MESSAGES):
+def position_bin(index):
+    """Coarse absolute turn position; uses only the target's index, never conversation length."""
+    edges = config.POSITION_BIN_EDGES
+    lower = max([0] + [e for e in edges if e <= index])
+    upper = next((e - 1 for e in edges if e > index), None)
+    return f"turn_{lower}_{upper}" if upper is not None else f"turn_{lower}_plus"
+
+
+def build_examples(conversations, context_messages=6):
     if context_messages < 1:
         raise ValueError("context_messages must be positive")
     examples, exclusions = [], Counter()
@@ -47,21 +55,28 @@ def build_examples(conversations, context_messages=config.CONTEXT_MESSAGES):
             label = target.get("annotation", {}).get("strategy")
             if label not in config.LABELS:
                 raise ValueError(f"Unknown/missing strategy at {cid}:{i}: {label!r}")
+            # Eligibility depends on the whole past, so every context length yields the same rows.
+            if not any(m.get("content", "").strip() for m in dialog[:i]):
+                exclusions["no_nonempty_prior_context"] += 1
+                continue
             # The exclusive upper bound i is essential: target/future content,
             # annotations, situation descriptions and surveys never enter X.
             start = max(0, i - context_messages)
-            history = dialog[start:i]
             messages = [{"speaker": m["speaker"], "content": m.get("content", "").strip()}
-                        for m in history if m.get("content", "").strip()]
-            if not messages:
-                exclusions["no_nonempty_prior_context"] += 1
-                continue
+                        for m in dialog[start:i] if m.get("content", "").strip()]
             text = "\n".join(f"{m['speaker']}: {m['content']}" for m in messages)
             examples.append({"example_id": f"{cid}:{i}", "conversation_id": cid,
                              "target_index": i, "context_start_index": start,
-                             "context_end_index_exclusive": i,
+                             "context_end_index_exclusive": i, "position_bin": position_bin(i),
                              "input": text, "label": label})
     return examples, dict(exclusions)
+
+
+def target_texts(conversations):
+    """Reference supporter replies, kept apart from inputs; used only by the retrieval responder."""
+    return {f"{cid}:{i}": m.get("content", "").strip()
+            for cid, r in conversations for i, m in enumerate(r["dialog"])
+            if m["speaker"] == "supporter"}
 
 
 def inspect(conversations):
@@ -95,15 +110,11 @@ def audit_split(conversations, splits):
     if set.union(*sets.values()) != {cid for cid, _ in conversations}:
         raise ValueError("Split IDs must cover exactly the available conversations")
     # Reject exact duplicate full transcripts across groups, if any.
-    # Sample contains deliberately truncated greetings; those are not full transcripts.
     seen = {}
     for cid, r in conversations:
-        if r.get("sample_excerpt"):
-            continue
         key = json.dumps([(m["speaker"], m.get("content", "")) for m in r["dialog"]])
         group = next(k for k, ids in sets.items() if cid in ids)
         if key in seen and seen[key] != group:
             raise ValueError("Duplicate full transcript crosses split boundaries")
         seen[key] = group
-    return {"conversation_overlap": 0, "duplicate_full_transcript_overlap": 0,
-            "test_evaluated": False}
+    return {"conversation_overlap": 0, "duplicate_full_transcript_overlap": 0}

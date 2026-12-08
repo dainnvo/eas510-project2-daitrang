@@ -1,0 +1,14 @@
+{
+  "validation_rule": "CV-selected replaces interim only if its validation macro-F1 is higher",
+  "validation_winner": "selected",
+  "final_spec": {
+    "family": "linear_svm",
+    "strength": 1.0,
+    "class_weight": "balanced",
+    "context": 1,
+    "features": "word+position"
+  },
+  "final_description": "linear_svm (C=1, class_weight=balanced), context=1, features=word+position",
+  "locked_in_config": false,
+  "note": "Sample mode applies the same protocol to the bundled sample; its choice need not match the locked full-data model."
+}

@@ -1,33 +1,27 @@
 {
   "dataset": "sample",
-  "data_sha256": "ecd562edd23e852cfc063bea6a7d9e0a034f8b21a37784eeead1b6654da46c4d",
+  "data_sha256": "93ed11b0c1b7f90b86097e4b62d08594a6ec47a2e7dcad28ba47b260809ecb2c",
   "source_commit": "f262d062ad74cb39b17ea476facc81568ddcba24",
-  "python": "3.14.7",
-  "platform": "Windows-11-10.0.22621-SP0",
+  "python": "3.13.7",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
   "dependencies": {
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "scikit-learn": "1.9.1",
     "joblib": "1.6.0",
-    "threadpoolctl": "3.8.0"
+    "threadpoolctl": "3.8.0",
+    "matplotlib": "3.11.2"
   },
-  "evaluation_split": "validation",
+  "thread_limit": 1,
   "audit": {
     "conversation_overlap": 0,
-    "duplicate_full_transcript_overlap": 0,
-    "test_evaluated": false
+    "duplicate_full_transcript_overlap": 0
   },
-  "majority_label_fitted_on_train": "Question",
-  "tfidf_vocabulary_size": 21,
-  "train_matrix_shape": [
-    56,
-    21
-  ],
-  "logistic_iterations": [
-    15
-  ],
-  "thread_limit": 1,
-  "elapsed_seconds": 0.0905738000292331,
-  "selection_rule": "largest validation macro F1; no test-based selection",
-  "preliminary_validation_choice": "majority"
+  "majority_label_fitted_on_train": "Others",
+  "optimizer_converged": {
+    "interim": true,
+    "selected": true
+  },
+  "test_status": "not evaluated (config.EVALUATE_TEST is False)",
+  "elapsed_seconds": 10.21187599998666
 }
