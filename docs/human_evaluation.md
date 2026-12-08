@@ -1,5 +1,10 @@
 # Human evaluation protocol (fixed before any scenario reply was generated)
 
+> **Administration note (Dec 7):** the human participant supplied all 17 ratings in chat, and GitHub Copilot CLI
+> transcribed them. An earlier AI-generated rating file was superseded and is not used. System identities were
+> not shown to the participant. The assistant had highlighted an offensive reply beforehand, so safety ratings
+> are not independently elicited. See [data/human_eval/rater.json](../data/human_eval/rater.json).
+
 **Question.** For the same fictional help-seeker message, does restricting the retrieval responder to the
 strategy predicted by the final classifier ("guided") produce replies a reader judges better than the same
 retriever without a strategy restriction ("generic")?

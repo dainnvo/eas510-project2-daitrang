@@ -1,8 +1,8 @@
 {
-  "rater_type": "AI judge (not a human)",
-  "rater": "GitHub Copilot CLI agent, model Claude Opus 5.5",
-  "human_ratings_used": false,
-  "reason": "The planned human rating by the author was started (3 of 17 pairs) but not completed; those partial answers are not used. An AI judge rated all 17 pairs instead.",
-  "blinding": "Scored from results/full/human_eval/booklet.md only, before the A/B key was derived; scores committed before unblinding. The same AI also wrote the system and could in principle infer the key from code, which it did not consult; this is a stated limitation.",
+  "rater_type": "human",
+  "rater": "Human participant providing ratings in the project conversation",
+  "human_ratings_used": true,
+  "reason": "All 17 pairs were rated explicitly by the human participant. An earlier AI-generated rating file is superseded and is not included in this analysis.",
+  "blinding": "The participant saw A/B replies without system identities. GitHub Copilot CLI administered the questions and transcribed the responses. Earlier safety answers were explicitly confirmed to mean yes = safety concern. AI assistance and prior commentary about the offensive reply may influence ratings; this was not an independently administered study.",
   "rubric": "docs/human_evaluation.md (unchanged)"
 }

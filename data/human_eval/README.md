@@ -5,6 +5,8 @@
 with the rubric in [docs/human_evaluation.md](../../docs/human_evaluation.md) and committed before the
 analysis was run.
 
-**These ratings are from an AI judge, not a human** (see [rater.json](rater.json)). The planned human rating was
-not completed. `python main.py --full` validates the file against the regenerated sheet, unblinds it and writes
+**These are the human participant's explicit ratings**, transcribed without changing scores or preferences
+(see [rater.json](rater.json)). An earlier AI-generated file in Git history is superseded and is not used.
+The participant confirmed that "yes" means a safety concern, including the first three pairs.
+`python main.py --full` validates the file against the regenerated sheet, unblinds it and writes
 `results/full/human_eval/analysis.json` and `unblinded_scores.csv`.
