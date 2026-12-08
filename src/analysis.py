@@ -133,7 +133,10 @@ def figures(context, split, final_name):
         width = 0.8 / len(splits)
         for j, s in enumerate(splits):
             boot = read_json(clf / f"{s}_bootstrap.json")["models"]
-            names = list(boot)
+            # One bar per role: the validation "selected" model is the final model unless a locked
+            # final model differs from this platform's re-selection, in which case "final" is shown.
+            names = [n for n in ("majority", "interim") if n in boot]
+            names += [next(n for n in ("final", "selected", "interim") if n in boot)] if len(boot) > 2 else []
             points = [boot[n][metric]["point"] for n in names]
             err = [[p - boot[n][metric]["ci95_low"] for n, p in zip(names, points)],
                    [boot[n][metric]["ci95_high"] - p for n, p in zip(names, points)]]

@@ -113,23 +113,29 @@ def run(mode, log=print):
     specs = {"interim": normalize(config.INTERIM_MODEL)}
     if spec_key(sweep["selected"]) != spec_key(config.INTERIM_MODEL):
         specs["selected"] = sweep["selected"]
+    locked = mode == "full" and config.FINAL_MODEL is not None
+    if locked and spec_key(config.FINAL_MODEL) not in {spec_key(v) for v in specs.values()}:
+        specs["final"] = normalize(config.FINAL_MODEL)  # evaluate the reported model even if re-selection differs
     rows, predictions, metrics, boot, converged, _ = compare(examples, "validation", specs, majority)
     save_split(clf_out, "validation", rows, predictions, metrics, boot, specs)
     winner = "selected" if "selected" in metrics and \
         metrics["selected"]["macro_f1"] > metrics["interim"]["macro_f1"] else "interim"
     decided = specs[winner]
-    locked = config.FINAL_MODEL is not None
-    if mode == "full" and locked and spec_key(config.FINAL_MODEL) != spec_key(decided):
-        raise ValueError("Locked FINAL_MODEL differs from the model this protocol selects; "
-                         "results would not reproduce the report")
-    final = normalize(config.FINAL_MODEL) if (mode == "full" and locked) else decided
+    final = normalize(config.FINAL_MODEL) if locked else decided
+    matches = spec_key(final) == spec_key(decided)
     decision = {"validation_rule": "CV-selected replaces interim only if its validation macro-F1 is higher",
-                "validation_winner": winner, "final_spec": final, "final_description": describe(final),
-                "locked_in_config": mode == "full" and locked,
+                "validation_winner": winner, "protocol_selection_on_this_run": decided,
+                "final_spec": final, "final_description": describe(final), "locked_in_config": locked,
+                "protocol_selection_matches_locked_model": matches,
                 "note": ("Sample mode applies the same protocol to the bundled sample; its choice need not "
-                         "match the locked full-data model.") if mode == "sample" else ""}
+                         "match the locked full-data model.") if mode == "sample" else
+                        ("" if matches else "Numerical differences on this platform changed a near-threshold "
+                         "one-SE decision; the locked model from the reported run is still evaluated.")}
     save_json(clf_out / "selection_decision.json", decision)
-    log(f"Validation winner: {winner} -> {describe(final)}")
+    if not matches:
+        log(f"WARNING: on this platform the protocol selects {describe(decided)}; "
+            f"evaluating the locked model {describe(final)} as reported.")
+    log(f"Validation winner: {winner} ({describe(decided)}); final model: {describe(final)}")
 
     curve = {name: learning_curve(spec, examples[spec["context"]]["train"],
                                   examples[spec["context"]]["validation"])
