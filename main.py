@@ -10,7 +10,7 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 import numpy as np
 
 import config
-from src import human_eval, response_eval
+from src import analysis, human_eval, response_eval
 from src.pipeline import run
 
 
@@ -26,7 +26,9 @@ def main():
     except FileNotFoundError as error:
         parser.error(str(error))
     model, retriever = response_eval.run(context)
+    split, final_name = analysis.run(context)
     human_eval.run(context, model, retriever)
+    analysis.make_figures(context, split, final_name)
     print(f"\nSaved evidence under {context['out']} ({time.perf_counter() - started:.1f} s)")
 
 

@@ -32,15 +32,19 @@ class Retriever:
     def similarities(self, contexts):
         return (self.vectorizer.transform(contexts) @ self.matrix.T).toarray()
 
-    def retrieve(self, contexts, strategies=None):
+    def retrieve(self, contexts, strategies=None, batch=256):
         """Index of best pool reply per context; restrict to `strategies[i]` when given.
-        Ties resolve to the lowest pool index (deterministic)."""
-        sims = self.similarities(contexts)
-        if strategies is not None:
-            allowed = self.strategies[None, :] == np.asarray(strategies)[:, None]
-            sims = np.where(allowed, sims, -np.inf)
-        best = sims.argmax(axis=1)
-        return best, sims[np.arange(len(best)), best]
+        Ties resolve to the lowest pool index (deterministic). Batched to bound memory."""
+        best, scores = [], []
+        for start in range(0, len(contexts), batch):
+            sims = self.similarities(contexts[start:start + batch])
+            if strategies is not None:
+                allowed = self.strategies[None, :] == np.asarray(strategies[start:start + batch])[:, None]
+                sims = np.where(allowed, sims, -np.inf)
+            idx = sims.argmax(axis=1)
+            best.append(idx)
+            scores.append(sims[np.arange(len(idx)), idx])
+        return np.concatenate(best), np.concatenate(scores)
 
 
 def token_f1(candidate, reference):

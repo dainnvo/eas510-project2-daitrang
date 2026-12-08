@@ -1,0 +1,70 @@
+{
+  "status": "post-hoc diagnostic on training CV only; not used for model selection",
+  "context": 1,
+  "results": [
+    {
+      "features": "word",
+      "C": 0.1,
+      "cv_macro_f1": 0.19237135537201322,
+      "cv_macro_f1_se": 0.0070126467873206375,
+      "mean_recall": {
+        "Question": 0.3896,
+        "Restatement or Paraphrasing": 0.0992,
+        "Reflection of feelings": 0.1305,
+        "Self-disclosure": 0.0881,
+        "Affirmation and Reassurance": 0.1263,
+        "Providing Suggestions": 0.3671,
+        "Information": 0.0087,
+        "Others": 0.4173
+      }
+    },
+    {
+      "features": "word",
+      "C": 1.0,
+      "cv_macro_f1": 0.1919153686826407,
+      "cv_macro_f1_se": 0.009251494637323502,
+      "mean_recall": {
+        "Question": 0.4229,
+        "Restatement or Paraphrasing": 0.0769,
+        "Reflection of feelings": 0.0941,
+        "Self-disclosure": 0.1024,
+        "Affirmation and Reassurance": 0.1214,
+        "Providing Suggestions": 0.3272,
+        "Information": 0.0672,
+        "Others": 0.3834
+      }
+    },
+    {
+      "features": "word+position",
+      "C": 0.1,
+      "cv_macro_f1": 0.20357900243680144,
+      "cv_macro_f1_se": 0.004526471370964807,
+      "mean_recall": {
+        "Question": 0.3682,
+        "Restatement or Paraphrasing": 0.2086,
+        "Reflection of feelings": 0.0673,
+        "Self-disclosure": 0.0305,
+        "Affirmation and Reassurance": 0.0412,
+        "Providing Suggestions": 0.4732,
+        "Information": 0.0309,
+        "Others": 0.6371
+      }
+    },
+    {
+      "features": "word+position",
+      "C": 1.0,
+      "cv_macro_f1": 0.2106420823418617,
+      "cv_macro_f1_se": 0.01270817757809041,
+      "mean_recall": {
+        "Question": 0.4553,
+        "Restatement or Paraphrasing": 0.1014,
+        "Reflection of feelings": 0.0673,
+        "Self-disclosure": 0.1129,
+        "Affirmation and Reassurance": 0.1185,
+        "Providing Suggestions": 0.3824,
+        "Information": 0.0356,
+        "Others": 0.5225
+      }
+    }
+  ]
+}

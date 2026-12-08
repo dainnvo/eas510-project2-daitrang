@@ -1,0 +1,293 @@
+{
+  "split": "test",
+  "final_model_column": "final",
+  "true_label_counts": {
+    "Question": 35,
+    "Restatement or Paraphrasing": 19,
+    "Self-disclosure": 13,
+    "Affirmation and Reassurance": 27,
+    "Others": 34,
+    "Information": 11,
+    "Providing Suggestions": 23,
+    "Reflection of feelings": 8
+  },
+  "predicted_label_counts": {
+    "majority": {
+      "Others": 170
+    },
+    "interim": {
+      "Question": 42,
+      "Others": 54,
+      "Providing Suggestions": 63,
+      "Affirmation and Reassurance": 11
+    },
+    "final": {
+      "Question": 32,
+      "Affirmation and Reassurance": 18,
+      "Others": 49,
+      "Providing Suggestions": 40,
+      "Self-disclosure": 7,
+      "Restatement or Paraphrasing": 13,
+      "Information": 5,
+      "Reflection of feelings": 6
+    }
+  },
+  "top_confusions_final": [
+    {
+      "true": "Affirmation and Reassurance",
+      "predicted": "Providing Suggestions",
+      "count": 8
+    },
+    {
+      "true": "Affirmation and Reassurance",
+      "predicted": "Others",
+      "count": 7
+    },
+    {
+      "true": "Question",
+      "predicted": "Providing Suggestions",
+      "count": 7
+    },
+    {
+      "true": "Question",
+      "predicted": "Others",
+      "count": 6
+    },
+    {
+      "true": "Information",
+      "predicted": "Others",
+      "count": 6
+    },
+    {
+      "true": "Providing Suggestions",
+      "predicted": "Others",
+      "count": 5
+    },
+    {
+      "true": "Others",
+      "predicted": "Question",
+      "count": 5
+    },
+    {
+      "true": "Restatement or Paraphrasing",
+      "predicted": "Question",
+      "count": 4
+    },
+    {
+      "true": "Question",
+      "predicted": "Affirmation and Reassurance",
+      "count": 4
+    },
+    {
+      "true": "Self-disclosure",
+      "predicted": "Providing Suggestions",
+      "count": 4
+    }
+  ],
+  "by_position_bin": {
+    "turn_0_2": {
+      "examples": 14,
+      "majority": {
+        "accuracy": 0.2857142857142857,
+        "macro_f1": 0.05555555555555555
+      },
+      "interim": {
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.09090909090909091
+      },
+      "final": {
+        "accuracy": 0.5714285714285714,
+        "macro_f1": 0.09090909090909091
+      }
+    },
+    "turn_3_5": {
+      "examples": 19,
+      "majority": {
+        "accuracy": 0.15789473684210525,
+        "macro_f1": 0.03409090909090909
+      },
+      "interim": {
+        "accuracy": 0.3157894736842105,
+        "macro_f1": 0.06521739130434782
+      },
+      "final": {
+        "accuracy": 0.3157894736842105,
+        "macro_f1": 0.11858974358974358
+      }
+    },
+    "turn_6_9": {
+      "examples": 28,
+      "majority": {
+        "accuracy": 0.07142857142857142,
+        "macro_f1": 0.016666666666666666
+      },
+      "interim": {
+        "accuracy": 0.17857142857142858,
+        "macro_f1": 0.08533653846153846
+      },
+      "final": {
+        "accuracy": 0.25,
+        "macro_f1": 0.1736111111111111
+      }
+    },
+    "turn_10_14": {
+      "examples": 38,
+      "majority": {
+        "accuracy": 0.10526315789473684,
+        "macro_f1": 0.023809523809523808
+      },
+      "interim": {
+        "accuracy": 0.18421052631578946,
+        "macro_f1": 0.06495098039215687
+      },
+      "final": {
+        "accuracy": 0.15789473684210525,
+        "macro_f1": 0.11186371100164202
+      }
+    },
+    "turn_15_19": {
+      "examples": 32,
+      "majority": {
+        "accuracy": 0.15625,
+        "macro_f1": 0.033783783783783786
+      },
+      "interim": {
+        "accuracy": 0.375,
+        "macro_f1": 0.12962962962962962
+      },
+      "final": {
+        "accuracy": 0.25,
+        "macro_f1": 0.11875
+      }
+    },
+    "turn_20_29": {
+      "examples": 36,
+      "majority": {
+        "accuracy": 0.4444444444444444,
+        "macro_f1": 0.07692307692307693
+      },
+      "interim": {
+        "accuracy": 0.5277777777777778,
+        "macro_f1": 0.1555232558139535
+      },
+      "final": {
+        "accuracy": 0.4444444444444444,
+        "macro_f1": 0.09302325581395349
+      }
+    },
+    "turn_30_plus": {
+      "examples": 3,
+      "majority": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0
+      },
+      "interim": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0
+      },
+      "final": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0
+      }
+    }
+  },
+  "top_positive_features_final": {
+    "Affirmation and Reassurance": [
+      "thanks it",
+      "feeling alone",
+      "seeker goodbye",
+      "thanks your",
+      "ofcourse",
+      "yes ofcourse",
+      "are welcome",
+      "ask",
+      "oh right",
+      "no for"
+    ],
+    "Information": [
+      "you too",
+      "thanks have",
+      "have kids",
+      "again bye",
+      "seeker good",
+      "sure thing",
+      "you somuch",
+      "somuch",
+      "seeker hmm",
+      "hmm"
+    ],
+    "Others": [
+      "you",
+      "thanks",
+      "have good",
+      "good to",
+      "for",
+      "help",
+      "any kids",
+      "thanks for",
+      "seeker thanks",
+      "yes understand"
+    ],
+    "Providing Suggestions": [
+      "maybe",
+      "studying",
+      "why",
+      "have",
+      "do sometimes",
+      "and talk",
+      "more",
+      "just",
+      "seeker and",
+      "to start"
+    ],
+    "Question": [
+      "yes right",
+      "seeker years",
+      "definitely",
+      "am not",
+      "seeker definitely",
+      "any advice",
+      "seeker really",
+      "walk",
+      "seeker are",
+      "good how"
+    ],
+    "Reflection of feelings": [
+      "this is",
+      "supporter oh",
+      "oh no",
+      "feeling depression",
+      "feel am",
+      "feel uncomfortable",
+      "uncomfortable",
+      "my future",
+      "depression right",
+      "hopefully lol"
+    ],
+    "Restatement or Paraphrasing": [
+      "seeker how",
+      "so happy",
+      "mess",
+      "others",
+      "seeker ok",
+      "family",
+      "happy",
+      "overwhelmed",
+      "to others",
+      "is most"
+    ],
+    "Self-disclosure": [
+      "seeker great",
+      "seeker one",
+      "true",
+      "no corporate",
+      "yes you",
+      "corporate",
+      "seeker would",
+      "how sometimes",
+      "exactly",
+      "would hope"
+    ]
+  },
+  "note": "Feature n-grams come from training contexts; speaker tags appear as 'seeker'/'supporter'."
+}
