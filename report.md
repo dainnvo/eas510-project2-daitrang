@@ -11,7 +11,7 @@ suggestion) before writing a reply. I studied whether the strategy of a supporte
 predicted from earlier messages only, and whether the predicted strategy helps a simple offline responder.
 After removing replies with no earlier context, ESConv's 1,300 conversations yield 17,693 supporter replies. I
 split them by conversation (70/15/15) and compared three models: a majority baseline, my interim TF-IDF + Logistic
-Regression model, and a refinement chosen by pre-registered, conversation-grouped 5-fold cross-validation over
+Regression model, and a refinement chosen by pre-specified, conversation-grouped 5-fold cross-validation over
 class weighting, model family, regularisation, context length and features. On the held-out test split, the
 chosen model (balanced class weights, C = 0.1, four messages of context) reached macro-F1 0.262 (95% CI
 0.244–0.277). The baseline reached 0.039 and the interim model 0.195, with similar accuracy (0.290 vs 0.306). Class
@@ -37,19 +37,18 @@ no downloads, credentials or paid APIs, and it isolates the strategy's effect: g
 differ only in whether candidates are filtered by strategy. The planned CBT material was not implemented.
 
 - **RQ1.** Using only messages before the target reply, can a TF-IDF linear classifier predict its ESConv strategy
-  better than a majority baseline? Which refinements (class weighting, model family, regularisation, context
-  length, features) help, measured by macro-F1 so that every strategy counts?
+  better than a majority baseline, and which refinements help, measured by macro-F1?
 - **RQ2.** Does restricting a retrieval responder to the predicted strategy give better replies than the same
-  responder without it, judged by reference-based metrics on held-out ESConv and by blind human ratings?
+  responder without it, by reference-based metrics and blind human ratings?
 
 ## 2. Background and related work
 
-Liu et al. (2021) showed that giving a generator the gold ESConv strategy improves its replies. Gold strategies are
-unavailable when a system is actually used, so later systems predict them. MISC mixes strategies using
-commonsense knowledge (Tu et al., 2022), and Cheng et al. (2022) plan strategies by looking ahead at the seeker's
-state. Both rely on large pretrained encoders and report strategy accuracy only as one part of a larger model. My
-contribution is a narrower, fully reproducible study. I build a past-only strategy predictor with grouped
-evaluation, report it per strategy with uncertainty, and test its downstream use in one controlled setting.
+Liu et al. (2021) showed that giving a generator the gold ESConv strategy improves its replies. Real systems must
+predict strategies: MISC mixes strategies using commonsense knowledge (Tu et al., 2022), and Cheng et al. (2022)
+plan strategies by looking ahead at the seeker's state. Both use large pretrained encoders and report strategy
+accuracy only as one part of a larger model. My contribution is a narrower, fully reproducible study: a past-only
+strategy predictor with grouped evaluation, reported per strategy with uncertainty, and tested downstream in one
+controlled setting.
 
 TF-IDF features with linear classifiers are strong baselines for short text (Joachims, 1998). I compare Logistic
 Regression, a linear SVM (Fan et al., 2008) and Complement Naive Bayes, which targets imbalanced classes (Rennie
@@ -104,10 +103,9 @@ replies, all eight strategies), with situation text, surveys and feedback remove
 had no reply text. `python main.py` runs the same protocol on this sample. That run checks that the code works;
 it is not evidence about model quality.
 
-**Limitations and biases.** The conversations come from paid, English-speaking crowd-workers, and supporters had
-only brief training. Each reply has one self-chosen label, and there is no agreement study for this field. Several
-strategies can be reasonable at the same moment, which limits any classifier's measured accuracy. The pool also
-contains low-quality and inappropriate replies (Section 6.3).
+**Limitations and biases.** The conversations come from paid, English-speaking crowd-workers with brief training.
+Each reply has one self-chosen label with no agreement study, and several strategies can be reasonable at the same
+moment. The pool also contains inappropriate replies (Section 6.3).
 
 ## 4. Methodology
 
@@ -119,8 +117,9 @@ model* is my checkpoint configuration:
 
 Every new configuration has to beat it.
 
-**Pre-registered staged selection.** I committed the search space and decision rules to
-[config.py](config.py) before running them (commit `f33b854`). Selection uses grouped 5-fold cross-validation
+**Pre-specified staged selection.** I committed the search space and decision rules to
+[config.py](config.py) before the full-data sweep (commit `f33b854`; only the bundled-sample run preceded it).
+Selection uses grouped 5-fold cross-validation
 on **training conversations only**. Each candidate is a scikit-learn `Pipeline`, so vectorizers are refit inside
 every fold. The stages run in order, each starting from the previous winner:
 
@@ -154,11 +153,10 @@ I measure strategy match, token-F1 and ROUGE-L against the real reply, plus dist
 before any retrieval evaluation (`420c4ba`).
 
 **Human evaluation.** The protocol ([docs/human_evaluation.md](docs/human_evaluation.md)) and 30 fictional
-scenarios (ESConv-like problems at early, middle and late stages, no crisis content) were committed before any
-reply was generated for them. Guided and generic replies appear as A/B in seeded random order, and identical
-pairs are excluded. A human participant rated each reply from 1 to 5 for empathy, relevance and helpfulness, flagged safety
-concerns, and chose a preference. The primary test is an exact sign test on preferences; the secondary analysis
-uses paired differences with bootstrap intervals and Wilcoxon tests.
+scenarios were committed before any reply was generated for them. Guided and generic replies appear as A/B in
+seeded random order; identical pairs are excluded. A human participant rated each reply 1–5 for empathy,
+relevance and helpfulness, flagged safety concerns, and chose a preference. The primary test is an exact sign
+test on preferences; secondary analyses use paired bootstrap intervals and Wilcoxon tests.
 
 **Configuration.** Seeds, hyperparameters and the locked model are in `config.py`. Each run saves its
 configuration and environment. The full run reports any re-selection difference and evaluates the locked model.
@@ -179,14 +177,11 @@ configuration and environment. The full run reports any re-selection difference 
 | A4 context | 1: 0.211 · 2: 0.232 · **4: 0.237** · 6: 0.232 · 8: 0.225 · 12: 0.225 | 4 |
 | A5 features | **word 0.237** · +position 0.204 · +char 0.235 · +both 0.219 | word |
 
-Standard errors were 0.002–0.005 ([cv_sweep.csv](results/full/classification/cv_sweep.csv)).
-- **Class weights:** balanced weights were the largest effect (+0.050, about ten standard errors).
-- **Model family:** the linear SVM and Complement NB were clearly worse than Logistic Regression.
-- **Regularisation:** the one-SE rule chose C = 0.1 over the nominal best C = 0.3, a difference of 0.004.
-- **Context:** one message was too little. Contexts longer than four messages were slightly worse, probably
-  because older messages add vocabulary unrelated to the next reply.
-- **Features:** character n-grams added 50,000 features for no gain. Position features *lowered* macro-F1 by
-  0.033, which I traced to an interaction with the regularisation chosen earlier (Section 5.3).
+Standard errors were 0.002–0.005 ([cv_sweep.csv](results/full/classification/cv_sweep.csv)). Balanced class
+weights were the largest effect (+0.050, about ten standard errors). The one-SE rule chose C = 0.1 over the
+nominal best C = 0.3 (difference 0.004). One message of context was too little; longer than four was slightly
+worse. Character n-grams added 50,000 features for no gain, and position features *lowered* macro-F1 by 0.033
+(Section 5.3).
 
 ### 5.2 Validation decision and the single test evaluation
 
@@ -236,20 +231,17 @@ to 0.553).
 
 **Where errors go.** *Providing Suggestions* absorbs many errors: it is predicted 690 times for 469 true cases,
 and the three most frequent confusions all land in it (Affirmation 122, Question 90, Others 85;
-[test_error_analysis.json](results/full/classification/test_error_analysis.json)). Mid-conversation, a seeker
-describing a problem is plausibly followed by reassurance, a question or a suggestion, and the earlier words do
-not separate them. The highest-weighted n-grams point to *conversation phase*: greetings for Question ("hello",
-"how are"), closings for Others ("thank you", "hope"), relationship words for Reflection ("my girlfriend"), and
-only generic words for Affirmation ("okay", "just"). Macro-F1 is lowest in the first replies (0.137) and highest
-after message 30 (0.217), and the final model beats the interim model in every position bin (Figure 6).
+[test_error_analysis.json](results/full/classification/test_error_analysis.json)). The highest-weighted n-grams
+point to *conversation phase*: greetings for Question ("hello", "how are"), closings for Others ("thank you"),
+and only generic words for Affirmation ("okay", "just"). Macro-F1 is lowest in the first replies (0.137) and
+highest after message 30 (0.217); the final model beats the interim model in every position bin (Figure 6).
 
 ![Left: validation macro-F1 against number of training conversations for interim and final models. Right: test macro-F1 by message-index bin.](results/full/figures/learning_curve_and_position.png)
 
 *Figure 6. Learning curve (validation) and test macro-F1 by position (full data).*
 
 **Learning curve.** The interim model improves with more data (0.155 with 91 conversations → 0.189 with 910); the
-final model is flat (0.222 → 0.224). The bag-of-n-grams representation, not data quantity, appears to be the
-bottleneck.
+final model is flat (0.222 → 0.224), suggesting the representation, not data quantity, is the bottleneck.
 
 **Why position features hurt (post-hoc, train-only CV, not used for selection;
 [Appendix B](#appendix-b-post-hoc-position-diagnostic)).** At C = 0.1, adding position lowered macro-F1 from 0.237
@@ -296,10 +288,9 @@ the participant preferred guided retrieval **8 times**, generic retrieval **8 ti
 Every secondary interval includes zero. Safety concerns were flagged for two guided and four generic replies;
 these counts are descriptive, not a safety validation.
 
-The participant supplied the scores in chat; Copilot transcribed them unchanged, including confirmation that
-"yes" meant a safety concern for the first three pairs. An earlier AI-generated file was superseded and is not
-used. System identities were hidden, but assistant commentary highlighted an offensive reply before rating.
-This was not an independently administered study.
+The participant supplied the scores in chat; Copilot transcribed them unchanged. An earlier AI-generated file
+was superseded and is not used. System identities were hidden, but assistant commentary highlighted an offensive
+reply before rating, so this was not an independently administered study.
 
 Sources: [human scores](data/human_eval/scores_full.csv),
 [analysis](results/full/human_eval/analysis.json), [rater disclosure](data/human_eval/rater.json).
@@ -309,13 +300,12 @@ Sources: [human scores](data/human_eval/scores_full.csv),
 <a id="reproducibility-checks"></a>
 ### 5.6 Reproducibility
 
-Fresh clones in offline, 8 GB `python:3.14-slim` Linux containers passed all 9 tests and reproduced the
-results. On arm64 every headline metric matched exactly (sample 14 s, full run 213 s). On x86-64 the locked
-model's test macro-F1 was 0.2622 instead of 0.2620, and every reported metric moved by at most 0.0015. Because the
-lbfgs solver stops at slightly different points on different CPUs, I state a tolerance of 0.005 instead of my
-interim README's incorrect 10⁻⁵. One consequence was more serious: on x86-64 the A3 one-SE decision **flipped**.
-C = 0.1 scored 0.2317 against a threshold of 0.2326, so the protocol kept C = 0.3 (validation macro-F1 0.229
-vs 0.224). The run now reports this and still evaluates the locked model
+Fresh clones of the pre-human-rating code in offline, 8 GB `python:3.14-slim` Linux containers passed the tests
+then present and reproduced the classifier and retrieval results. On arm64 every headline metric matched exactly
+(sample 14 s, full run 213 s). On x86-64 reported metrics moved by at most 0.0015 (test macro-F1 0.2622 vs
+0.2620), so I state a tolerance of 0.005 instead of my interim README's incorrect 10⁻⁵. More seriously, on x86-64
+the A3 one-SE decision **flipped**: C = 0.1 scored 0.2317 against a threshold of 0.2326, selecting C = 0.3. The
+run now warns about this and still evaluates the locked model
 ([Appendix A](#appendix-a-reproducibility-measurements)). My selection rule was decided by a margin smaller than
 numerical noise.
 
@@ -324,33 +314,28 @@ numerical noise.
 ### 6.1 Answering the questions
 
 **RQ1: yes, but the predictor is weak.** Past-only text predicts the next strategy far better than the baseline
-(test macro-F1 0.262 vs 0.039). The pre-registered refinements beat my interim model by 0.067, almost entirely
+(test macro-F1 0.262 vs 0.039). The pre-specified refinements beat my interim model by 0.067, almost entirely
 through **balanced class weights**. That matters because macro-F1 rewards finding rare strategies. A four-message
 context and stronger regularisation added a little; model family, character n-grams and position features did
 not. Still, the classifier is right on only 29% of test replies. It recognises the phase of a conversation better
 than it predicts what a supporter will actually do.
 
 **RQ2: no measurable gain in reply overlap.** Guided retrieval picks replies of the predicted strategy far more
-often, but they resemble the real reply no more than generic retrieval's do. Even a perfect classifier would help
-little, because restricting by strategy gives up context match. Human preferences were also tied (8–8, one tie);
-the wide rating intervals do not establish equivalence.
+often, but they resemble the real reply no more than generic retrieval's do; even a perfect classifier would help
+little, because restricting by strategy gives up context match. Human preferences were tied (8–8, one tie), and
+the wide intervals do not establish equivalence.
 
 ### 6.2 Trade-offs and unsuccessful attempts
 
-Class weighting trades accuracy on frequent strategies for recall on rare ones (4.7 points of accuracy on
-validation; not significant on test). A planner that should use the whole range of strategies benefits; a system
-that needs only the most likely strategy would prefer the interim model. The loss on Affirmation and Reassurance
-matters in emotional support, where reassurance is a core skill: a guided responder built on this model would
-rarely reassure.
+Class weighting trades accuracy on frequent strategies for recall on rare ones (4.7 accuracy points on
+validation; not significant on test). A planner that should use the whole range of strategies benefits; one that
+needs only the most likely strategy would prefer the interim model. The loss on Affirmation and Reassurance
+matters, because reassurance is a core support skill.
 
-Unsuccessful attempts, beyond the model choices in Section 5.1:
-- Position features hurt at the chosen regularisation; scaling them or a joint search would have avoided this.
-- Guided retrieval did not improve word overlap.
-- The interim greeting sample could not exercise the pipeline and was replaced.
-- The interim split had a rounding bug (909 instead of 910 training conversations), fixed before the checkpoint.
-- My interim 10⁻⁵ tolerance claim did not hold across platforms.
-
-The lesson I take is that a pre-registered search makes failures visible, but a staged design can also create
+Unsuccessful attempts beyond Section 5.1: position features hurt at the chosen regularisation; guided retrieval
+did not improve word overlap; the interim greeting sample could not exercise the pipeline; the interim split had a
+rounding bug (909 instead of 910 training conversations), fixed before the checkpoint; and my 10⁻⁵ tolerance
+claim failed across platforms. A pre-specified search makes failures visible, but a staged design can also create
 them.
 
 ### 6.3 Limitations: what the results do not establish
@@ -361,9 +346,9 @@ them.
   split composition matters. Repeated grouped splits would give a better estimate.
 - **Representation.** Bag-of-n-grams ignores meaning and word order, and the flat learning curve points to
   representation as the limit.
-- **Safety.** Retrieved replies are unfiltered crowd-worker text. One reply in the human evaluation was a profane,
-  misogynistic remark copied verbatim from ESConv's training data. Without filtering, this kind of system is unsafe
-  for distressed users.
+- **Safety.** Retrieved replies are unfiltered crowd-worker text; one rated reply was a profane, misogynistic
+  remark copied verbatim from ESConv's training data. Without filtering, such a system is unsafe for distressed
+  users.
 - **Human evaluation.** One participant rated a small fictional sample through AI-assisted administration;
   no clinical expertise or independent assessment was established.
 - **Scope.** Nothing here shows that strategy-guided replies help real people.
@@ -379,7 +364,7 @@ them.
 ## 7. Conclusion
 
 The strategy of a supporter's next reply in ESConv can be predicted from earlier messages better than chance, but
-only moderately. A conversation-grouped, pre-registered selection improved test macro-F1 from 0.195 to 0.262,
+only moderately. A conversation-grouped, pre-specified selection improved test macro-F1 from 0.195 to 0.262,
 mainly through balanced class weights. That made four rare strategies usable, at the cost of reassurance and with
 no gain in accuracy. Using predicted strategies to filter an offline retrieval responder changed which strategy
 its replies used, but not how closely they matched real replies. Strategy prediction is a measurable, useful
@@ -424,17 +409,18 @@ Tu, Q., Li, Y., Cui, J., Wang, B., Wen, J.-R., & Yan, R. (2022). MISC: A mixed s
 ## Contributions and AI Assistance
 
 This is an individual project. I wrote the proposal, chose ESConv and the research direction, decided the scope
-change from a generator to a retrieval responder, approved each methodological decision before it was run, and
-obtained explicit human ratings through the project conversation. The rater is described in
+change from a generator to a retrieval responder (not separately approved by the instructor), chose the main
+design options when asked (retrieval responder, human ratings, 100-conversation sample), and supplied the human
+ratings through the project conversation. The rater is described in
 [rater.json](data/human_eval/rater.json); the scores are not attributed to an AI.
 
 **AI tools used.**
 - **OpenAI Codex** (before the November 23 checkpoint) helped implement the original data pipeline, leakage
   tests and interim baseline, inspect ESConv and its license, and draft the interim write-up.
-- **GitHub Copilot CLI** (an AI coding agent, model Claude Opus 5.5; December 7–9) proposed the final-project plan
-  and the pre-registered selection protocol. It wrote most of the final code: grouped CV sweep, cluster
-  bootstrap, retrieval responder, human-evaluation tooling, error analysis, figures and chat demo. It ran the
-  experiments and the Docker verification, drafted the 30 fictional scenarios and the rubric, and drafted
+- **GitHub Copilot CLI** (an AI coding agent; models Claude Opus 5.5 and GPT-6.1 Sol; December 7–9, 2026)
+  proposed the final-project plan and the staged selection protocol. It wrote most of the final code (grouped CV
+  sweep, cluster bootstrap, retrieval responder, human-evaluation tooling, error analysis, figures, chat demo),
+  ran the experiments and Docker verification, drafted the 30 fictional scenarios and rubric, and drafted
   README.md and this report.
 
 **How the outputs were checked.**
@@ -444,8 +430,9 @@ obtained explicit human ratings through the project conversation. The rater is d
 - Metrics were recomputed from the saved prediction files.
 - Fresh-clone runs in Linux containers were offline and memory-limited.
 - The human participant supplied every rating explicitly; Copilot transcribed those values and preferences.
-- The reported classifier metrics were recalculated from saved predictions. Reference verification and the
-  student's final review remain outstanding.
+- The reported classifier metrics were recalculated from saved predictions. The two strategy-planning citations
+  (Cheng et al., 2022; Tu et al., 2022) were checked against the ACL Anthology; the remaining standard references
+  were not individually re-checked against their sources.
 
 An earlier AI-generated ratings file was committed, then superseded by explicit human responses. Only the human
 responses are used in the reported rating analysis. All aggregate results are calculated by repository code.

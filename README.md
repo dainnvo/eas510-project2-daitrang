@@ -122,7 +122,8 @@ The download script fetches `ESConv.json` (and the license and README) from comm
 `f262d062ad74cb39b17ea476facc81568ddcba24` of the official repository and stops if a hash differs. Hashes and URLs
 are in [data/source/acquisition.json](data/source/acquisition.json). After the download, the run is offline. The
 full run reproduces everything in [results/full/](results/full/) that the report uses. That includes the locked-model
-check: the run stops with an error if the protocol would no longer select `config.FINAL_MODEL`.
+check: if the protocol re-selects a different model on your platform, the run prints a warning, records the
+alternative, and still evaluates the locked `config.FINAL_MODEL`.
 
 **Human evaluation.** The full run writes a blind sheet, `results/full/human_eval/rating_sheet.csv`, plus a
 readable `booklet.md`. The completed ratings are in `data/human_eval/scores_full.csv`. When that file exists,
